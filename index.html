@@ -1656,7 +1656,25 @@ function generatePagesForState(st){
     finally { hideLoader(); }
   }
 
-  async function compileDayPdf(){
+  
+function taalia7BuildExportFilename(state = {}, ext = "pdf") {
+  const cfg = (typeof settings !== "undefined" && settings) || (typeof CFG !== "undefined" && CFG) || {};
+  const rawPrefix = (state && state.filePrefix) || cfg.filePrefix || "AA-";
+  const prefix = String(rawPrefix).trim() || "AA-";
+  const clean = (v) => String(v ?? "")
+    .trim()
+    .replace(/[\\/:*?"<>|]+/g, "")
+    .replace(/\s+/g, "_");
+  const area = clean((state && (state.area || state.region || state.zone)) || cfg.area || "");
+  const fileNo = clean((state && (state.fileNo || state.file_no || state.num)) || "");
+  const year = clean((state && state.year) || "");
+  const parts = [area, fileNo, year].filter(Boolean);
+  const body = parts.length ? parts.join("-") : "ملف";
+  const safeExt = String(ext || "pdf").replace(/^\.+/, "");
+  return `${prefix}${body}.${safeExt}`;
+}
+
+async function compileDayPdf(){
     showLoader("جاري تجميع ملفات اليوم...");
     try {
       const items = await vaultGetToday();
