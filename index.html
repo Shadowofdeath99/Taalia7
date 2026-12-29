@@ -211,6 +211,16 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
   }
 }
 </style>
+<!-- PWA_START -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Taalia7">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<!-- PWA_END -->
 </head>
 <body>
 <div class="watermark-layer" aria-hidden="true">
@@ -1571,7 +1581,16 @@ function generatePagesForState(st){
         st.region ? `<strong>المنطقة:</strong> ${esc(st.region)}` : "",
         st.fileNo ? `<strong>ملف:</strong> ${esc(toAr(st.fileNo))}` : ""
       ].filter(Boolean).join(" | ");
-      const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:'${settings.fonts.family}',Tahoma,sans-serif;direction:rtl;padding:24px;line-height:${settings.fonts.lineHeight};color:#111827}.head{background:#e5e7eb;padding:10px 14px;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:14px}.meta{padding:6px 14px;border-bottom:1px solid #cbd5e1;margin-bottom:16px;font-weight:600}ol{padding-right:20px;font-size:${settings.fonts.bodySize}px}.foot{background:#e5e7eb;padding:12px 14px;margin-top:24px;font-weight:bold}</style></head><body><div class="head"><span>${esc(settings.identity.header || "لجنة")} ${esc(st.committee)}</span><span>${esc(st.date)}</span></div><div class="meta">${metaHtml || "—"}</div><ol>${linesHtml}</ol><div class="foot">${esc(getClosing(st))}</div></body></html>`;
+      const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:'${settings.fonts.family}',Tahoma,sans-serif;direction:rtl;padding:24px;line-height:${settings.fonts.lineHeight};color:#111827}.head{background:#e5e7eb;padding:10px 14px;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:14px}.meta{padding:6px 14px;border-bottom:1px solid #cbd5e1;margin-bottom:16px;font-weight:600}ol{padding-right:20px;font-size:${settings.fonts.bodySize}px}.foot{background:#e5e7eb;padding:12px 14px;margin-top:24px;font-weight:bold}</style></head><body><div class="head"><span>${esc(settings.identity.header || "لجنة")} ${esc(st.committee)}</span><span>${esc(st.date)}</span></div><div class="meta">${metaHtml || "—"}</div><ol>${linesHtml}</ol><div class="foot">${esc(getClosing(st))}</div><!-- PWA_SW_START -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+<!-- PWA_SW_END -->
+</body></html>`;
       await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
       setStatus("تم حفظ Word ✓");
     } catch(e){ setStatus("فشل Word: " + (e.message || e)); }
