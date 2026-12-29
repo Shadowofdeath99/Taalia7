@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f3d2e" />
+<title>تعلية V6 — لجنة ٢٥٢٢ لسنة ٢٠٢٥</title>
+<style>
+:root{
+  --bg:#eef1f4; --card:#fff; --ink:#111827; --muted:#4b5563;
+  --line:#cbd5e1; --slate:#e5e7eb; --slate-b:#9ca3af;
+  --accent:#0f3d2e; --accent2:#1c644d; --danger:#991b1b;
+  --max:1120px; --font-family:"Noto Naskh Arabic","Cairo","Tahoma",sans-serif;
+  --body-size:14px; --header-size:17px; --line-height:1.8;
+  --zoom:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100dvh;overflow:hidden;
+  font-family:var(--font-family);
+  background:linear-gradient(180deg,#f3f5f7 0%,var(--bg) 100%);color:var(--ink)}
+.watermark-layer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;opacity:.038}
+.watermark-grid{position:absolute;width:240%;height:240%;left:-70%;top:-70%;
+  transform:rotate(-32deg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:56px 40px;align-content:center;justify-items:center}
+.watermark-text{font-size:12px;font-weight:300;white-space:nowrap;user-select:none}
+
+.app-shell{position:relative;z-index:2;height:100dvh;max-width:var(--max);
+  margin:0 auto;padding:10px 12px;display:grid;grid-template-rows:auto auto 1fr;gap:8px;
+  font-size:calc(1em * var(--zoom))}
+
+.header-bar{background:var(--slate);border:1px solid var(--slate-b);border-radius:10px;
+  padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{margin:0;font-size:var(--header-size);font-weight:700;color:#1f2937;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.tab-btn{border:1px solid var(--slate-b);background:#fff;color:var(--ink);
+  border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;
+  min-height:36px;font-family:inherit}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.mic-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;color:var(--muted);padding:0 4px;flex-wrap:wrap}
+.badge{padding:2px 9px;border-radius:999px;background:#e2e8f0;color:#1f2937;font-weight:700;font-size:12px}
+.badge.live{background:#fee2e2;color:var(--danger)}
+.badge.sealed{background:#d1fae5;color:#065f46}
+.footer-status{font-size:12.5px;font-weight:700;color:var(--accent);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+
+.view-pane{display:none;height:100%;overflow:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:10px;min-height:0}
+.view-pane.active{display:grid;gap:10px}
+
+.edit-layout{grid-template-rows:1fr auto}
+.edit-scroll{overflow-y:auto;display:grid;gap:10px;padding-left:4px;min-height:0}
+
+.fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.field-box{display:flex;gap:5px;align-items:center}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;font-family:inherit;font-size:var(--body-size);background:#fff;color:var(--ink);
+  min-height:38px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(15,61,46,.12)}
+input:disabled,textarea:disabled,select:disabled{background:#f3f4f6;color:#6b7280;cursor:not-allowed}
+.ltr-num{direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.voice-mini{border:1px solid var(--line);background:#f3f4f6;border-radius:8px;
+  padding:6px 8px;cursor:pointer;font-size:14px;min-height:38px;font-family:inherit;
+  flex-shrink:0;line-height:1}
+.voice-mini:hover{background:#e5e7eb}
+.voice-mini:disabled{opacity:.5;cursor:not-allowed}
+
+.live-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+.live-interim{min-height:24px;font-size:13px;color:#0f3d2e;font-weight:700;padding:4px 8px;
+  background:#ecfdf5;border:1px dashed #6ee7b7;border-radius:6px;white-space:pre-wrap}
+.live-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+
+.line-entry-row{display:grid;grid-template-columns:1fr;gap:6px;align-items:start}
+.lines-list{border:1px solid var(--line);border-radius:8px;padding:6px;
+  overflow-y:auto;display:flex;flex-direction:column;gap:5px;background:#f8fafc;
+  min-height:140px;max-height:320px}
+.line-item{display:flex;gap:5px;align-items:center;background:#fff;
+  border:1px solid #e2e8f0;border-radius:6px;padding:5px 7px;font-size:13px}
+.line-item span{flex:1;word-break:break-word;unicode-bidi:plaintext}
+.lines-empty{color:var(--muted);font-size:12.5px;text-align:center;padding:14px 4px}
+
+.actions-row{display:flex;flex-wrap:wrap;gap:6px}
+button.act{border:0;border-radius:8px;padding:9px 12px;font-family:inherit;
+  font-size:13px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;
+  min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+button.act.sec{background:var(--accent2)}
+button.act.warn{background:var(--danger)}
+button.act.ghost{background:#e5e7eb;color:#111827}
+button.act:disabled{opacity:.55;cursor:not-allowed}
+
+.preview-layout{grid-template-rows:1fr auto}
+.sheet{border:1px solid var(--slate-b);border-radius:8px;display:grid;
+  grid-template-rows:auto auto 1fr auto;overflow:hidden;background:#fff;min-height:0}
+.sheet-head{background:var(--slate);border-bottom:1.5px solid var(--slate-b);
+  padding:8px 14px;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.sheet-meta{background:#f9fafb;border-bottom:1px solid var(--line);
+  padding:7px 14px;font-size:13.5px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px}
+.sheet-body{padding:10px 16px;overflow-y:auto;min-height:0}
+.sheet-body ol{margin:0;padding-right:18px;font-size:var(--body-size);
+  line-height:var(--line-height)}
+.sheet-body ol li{margin-bottom:3px;word-break:break-word;unicode-bidi:plaintext}
+.sheet-foot{background:var(--slate);border-top:1.5px solid var(--slate-b);
+  padding:8px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.closing-text{font-weight:700;line-height:1.6}
+.page-footer{border-top:1px solid #cbd5e1;padding-top:4px;font-size:11.5px;
+  color:#4b5563;text-align:center}
+
+.settings-layout{grid-template-rows:1fr auto}
+.settings-scroll{overflow-y:auto;display:grid;gap:12px;padding-left:4px;min-height:0}
+.settings-group{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc}
+.settings-group h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--accent);
+  border-bottom:1px solid var(--line);padding-bottom:5px}
+.settings-row{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:center;
+  margin-bottom:7px}
+.settings-row:last-child{margin-bottom:0}
+.settings-row label{margin:0;font-size:12.5px}
+.settings-row .hint{font-size:11px;color:var(--muted);font-weight:400;display:block;margin-top:2px}
+.settings-row input[type="range"]{padding:0;min-height:32px}
+.settings-row .range-val{font-size:12px;color:var(--accent);font-weight:700;
+  display:inline-block;min-width:42px;text-align:center;margin-right:6px}
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;
+  background:#cbd5e1;transition:.2s;border-radius:24px}
+.switch .slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;
+  background:#fff;transition:.2s;border-radius:50%}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:14px}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:12px;padding:16px;max-width:480px;width:100%;
+  display:grid;gap:10px;border:1px solid var(--line);max-height:90dvh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.modal-msg{font-size:12.5px;color:#b45309;min-height:18px}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.loader-overlay{position:fixed;inset:0;background:rgba(15,61,46,.35);z-index:100;
+  display:none;align-items:center;justify-content:center}
+.loader-overlay.show{display:flex}
+.loader-box{background:#fff;border-radius:12px;padding:20px 28px;display:grid;gap:10px;
+  justify-items:center;border:1px solid var(--line)}
+.spinner{width:36px;height:36px;border:3px solid #e5e7eb;border-top-color:var(--accent);
+  border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{font-size:13px;font-weight:700;color:var(--accent)}
+
+@media (max-width:780px){.fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){
+  .fields-grid{grid-template-columns:1fr}
+  .title{font-size:15px}
+  .settings-row{grid-template-columns:1fr}
+}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .header-bar,.mic-strip,.actions-row,.footer-status,.tab-btn,.watermark-layer{display:none!important}
+  .app-shell{display:block;padding:0}
+  .view-pane{display:block!important;border:0;padding:0;height:auto}
+  .sheet{border:0}
+  .sheet-head,.sheet-foot{background:#e5e7eb!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-grid" id="wmGrid"></div>
+</div>
+
+<div class="app-shell">
+  <div class="header-bar">
+    <h1 class="title">تعلية — لجنة <span id="committeeLabel">٢٥٢٢ لسنة ٢٠٢٥</span></h1>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="edit">١. الإدخال</button>
+      <button type="button" class="tab-btn" data-tab="preview">٢. المعاينة</button>
+      <button type="button" class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
+    </div>
+  </div>
+
+  <div class="mic-strip">
+    <span id="statusText" class="footer-status">جاهز</span>
+    <span class="badge sealed" id="sealedBadge" style="display:none;">معتمد ✓</span>
+    <span class="badge" id="micBadge">الميكروفون: متوقف</span>
+  </div>
+
+  <!-- TAB 1: EDIT -->
+  <section class="view-pane edit-layout active" id="tab-edit">
+    <div class="edit-scroll">
+      <div class="fields-grid">
+        <div>
+          <label for="committeeNo">رقم اللجنة</label>
+          <input id="committeeNo" type="text" />
+        </div>
+        <div>
+          <label for="dateInput">التاريخ</label>
+          <div class="field-box">
+            <input id="dateInput" type="text" placeholder="يوم/شهر/سنة" />
+            <button type="button" class="voice-mini" data-voice="date" title="إدخال صوتي">🎤</button>
+          </div>
+        </div>
+        <div>
+          <label for="ownerName">اسم صاحب الملف</label>
+          <div class="field-box">
+            <input id="ownerName" type="text" placeholder="مثال: مينا" autocomplete="off" />
+            <button type="button" class="voice-mini" data-voice="owner" title="إدخال صوتي">🎤</button>
+          </div>
+        </div>
+        <div>
+          <label for="regionName">المنطقة</label>
+          <div class="field-box">
+            <input id="regionName" type="text" placeholder="مثال: برج العرب" autocomplete="off" />
+            <button type="button" class="voice-mini" data-voice="region" title="إدخال صوتي">🎤</button>
+          </div>
+        </div>
+        <div>
+          <label for="fileNumber">رقم الملف</label>
+          <div class="field-box">
+            <input id="fileNumber" class="ltr-num" type="text" inputmode="numeric"
+              placeholder="455835" autocomplete="off" />
+            <button type="button" class="voice-mini" data-voice="file" title="إدخال صوتي">🎤</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-box">
+        <label for="lineInput">سطر جديد (تسجيل مباشر أو كتابة)</label>
+        <div id="liveInterim" class="live-interim">النص اللحظي سيظهر هنا أثناء التحدث...</div>
+        <div class="line-entry-row">
+          <textarea id="lineInput" placeholder="اكتب بند التعلية أو ابدأ التسجيل المباشر..."
+            style="min-height:90px"></textarea>
+        </div>
+        <div class="live-meta">
+          <span id="liveSessionInfo">الجلسة: متوقفة</span>
+          <span id="autoSaveCountdown"></span>
+        </div>
+      </div>
+
+      <div>
+        <label>البنود المحفوظة (<span id="linesCount">٠</span>)</label>
+        <div class="lines-list" id="linesList"></div>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="act" id="toggleMicBtn">🎤 تسجيل مباشر</button>
+      <button type="button" class="act sec" id="saveLineBtn">✅ حفظ السطر</button>
+      <button type="button" class="act warn" id="finalizeBtn">🔒 تمت التعلية</button>
+      <button type="button" class="act ghost" id="newFileBtn">🗑️ ملف جديد</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: PREVIEW -->
+  <section class="view-pane preview-layout" id="tab-preview">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>لجنة <span id="viewCommittee">٢٥٢٢ لسنة ٢٠٢٥</span></span>
+        <span id="viewDate"></span>
+      </div>
+      <div class="sheet-meta" id="viewMeta"></div>
+      <div class="sheet-body"><ol id="viewLines"></ol></div>
+      <div class="sheet-foot">
+        <div class="closing-text" id="closingText"></div>
+        <div class="page-footer" id="pageFooterMeta"></div>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="act sec" id="exportPdfBtn">📄 PDF</button>
+      <button type="button" class="act sec" id="exportPngBtn">🖼️ PNG</button>
+      <button type="button" class="act sec" id="exportWordBtn">📝 Word</button>
+      <button type="button" class="act sec" id="exportTxtBtn">📃 TXT</button>
+      <button type="button" class="act ghost" id="shareBtn">📤 مشاركة</button>
+      <button type="button" class="act ghost" id="printBtn">🖨️ طباعة</button>
+      <button type="button" class="act" id="compileDayBtn">📚 تجميع PDF اليوم (<span id="vaultCount">٠</span>)</button>
+      <button type="button" class="act sec" id="sendWaBtn">📲 إرسال للواتساب</button>
+      <button type="button" class="act ghost" id="clearVaultBtn">🗑️ تفريغ المخزن</button>
+      <button type="button" class="act ghost" id="adminMergeBtn">🔐 دمج ملفات الفريق</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: SETTINGS -->
+  <section class="view-pane settings-layout" id="tab-settings">
+    <div class="settings-scroll" id="settingsScroll"></div>
+    <div class="actions-row">
+      <button type="button" class="act" id="applySettingsBtn">✅ تطبيق</button>
+      <button type="button" class="act ghost" id="resetSettingsBtn">↺ إعادة تعيين</button>
+      <button type="button" class="act ghost" id="exportSettingsBtn">📤 تصدير JSON</button>
+      <button type="button" class="act ghost" id="importSettingsBtn">📥 استيراد JSON</button>
+      <input type="file" id="importSettingsInput" accept="application/json" style="display:none" />
+    </div>
+  </section>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="adminMergeModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>دمج ملفات PDF للفريق (وضع المشرف)</strong>
+      <button type="button" class="voice-mini" id="closeAdminBtn">✕</button>
+    </div>
+    <input id="teamPdfInput" type="file" accept="application/pdf" multiple />
+    <div id="teamPdfCount" class="modal-msg">لم يتم اختيار ملفات بعد</div>
+    <div id="adminMergeMsg" class="modal-msg"></div>
+    <div class="modal-actions">
+      <button type="button" class="act" id="mergeTeamPdfsBtn">📄 حفظ PDF مجمع</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <div class="modal-head"><strong id="confirmTitle">تأكيد</strong></div>
+    <div id="confirmMessage" style="font-size:13.5px;line-height:1.6"></div>
+    <div class="modal-actions">
+      <button type="button" class="act ghost" id="confirmCancel">إلغاء</button>
+      <button type="button" class="act warn" id="confirmOk">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="promptModal">
+  <div class="modal-box">
+    <div class="modal-head"><strong id="promptTitle">إدخال</strong></div>
+    <input id="promptInput" type="password" placeholder="أدخل الرقم السري" />
+    <div class="modal-msg" id="promptMsg"></div>
+    <div class="modal-actions">
+      <button type="button" class="act ghost" id="promptCancel">إلغاء</button>
+      <button type="button" class="act" id="promptOk">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <div class="loader-text" id="loaderText">جاري التوليد...</div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+const STORAGE_KEY = "taalia_v6_state";
+const SETTINGS_KEY = "taalia_v6_settings";
+const DB_NAME = "TaaliaVaultDB_v6";
+const STORE_NAME = "pdfs";
+const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const WM = "لجنة تعلية جهاز حماية أملاك الدولة بالقرار رقم ٢٥٢٢ لسنة ٢٠٢٥";
+const WA_DEFAULT = "201288533211";
+const ADMIN_PIN_DEFAULT = "2522619";
+
+const MONTHS_AR = {
+  "يناير":"01","فبراير":"02","مارس":"03","ابريل":"04","أبريل":"04",
+  "مايو":"05","يونيو":"06","يوليو":"07","اغسطس":"08","أغسطس":"08",
+  "سبتمبر":"09","اكتوبر":"10","أكتوبر":"10","نوفمبر":"11","ديسمبر":"12"
+};
+
+const toAr = v => String(v ?? "").replace(/[0-9]/g, d => AR[Number(d)]);
+const toEn = v => String(v ?? "").replace(/[٠-٩]/g, d => String(AR.indexOf(d)));
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const $ = id => document.getElementById(id);
+const clone = o => (typeof structuredClone === "function")
+  ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+const pad2 = n => String(n).padStart(2, "0");
+
+function getDayKey(d){
+  const dt = d || new Date();
+  return `${dt.getFullYear()}-${pad2(dt.getMonth()+1)}-${pad2(dt.getDate())}`;
+}
+
+function todayArabic(){
+  const d = new Date();
+  return toAr(`${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}`);
+}
+
+function applyTokens(tpl, st, extra){
+  const map = Object.assign({
+    committee: st.committee || "",
+    owner: st.owner || "",
+    region: st.region || "",
+    fileNo: st.fileNo ? toAr(st.fileNo) : "",
+    date: st.date || "",
+    year: st.year || toAr(new Date().getFullYear())
+  }, extra || {});
+  return String(tpl || "").replace(/\{(\w+)\}/g, (m, k) => map[k] !== undefined ? map[k] : m);
+}
+
+function parseDateRaw(raw){
+  let s = String(raw || "").trim();
+  if (!s) return null;
+  for (const [name, num] of Object.entries(MONTHS_AR)){
+    s = s.replace(new RegExp(name, "g"), " " + num + " ");
+  }
+  s = toEn(s).replace(/[^0-9/\-\s]/g, " ");
+  const parts = s.split(/[\/\-\s]+/).filter(Boolean);
+  if (parts.length < 3) return null;
+  const day = Number(parts[0]), month = Number(parts[1]);
+  let year = Number(parts[2]);
+  if (!day || !month || !year) return null;
+  if (year < 100) year = year < 50 ? 2000 + year : 1900 + year;
+  if (day < 1 || day > 31 || month < 1 || month > 12) return null;
+  return { day, month, year };
+}
+
+function formatDateArabic(raw){
+  const p = parseDateRaw(raw);
+  return p ? toAr(`${pad2(p.day)}/${pad2(p.month)}/${p.year}`) : null;
+}
+
+function formatDateInputNoAutoFill(raw){
+  if (!raw || !String(raw).trim()) return "";
+  const p = parseDateRaw(raw);
+  return p ? toAr(`${pad2(p.day)}/${pad2(p.month)}/${p.year}`) : toAr(raw);
+}
+
+function defaultSettings(){
+  return {
+    identity: {
+      committee: "٢٥٢٢ لسنة ٢٠٢٥",
+      agency: "جهاز حماية أملاك الدولة",
+      header: "لجنة تعلية",
+      footer: "ملف رقم {fileNo} لسنة {year}"
+    },
+    closing: {
+      text: "تمت التعلية بواسطة اللجنة رقم {committee} بما احتواه الأرشيف من مستندات متعلقة بهذا الملف دون أدنى مسؤولية على أعضاء اللجنة"
+    },
+    voice: {
+      lang: "ar-EG",
+      continuous: true,
+      autoSave: false,
+      silenceMs: 1500,
+      rate: 1.0
+    },
+    fonts: {
+      family: "Noto Naskh Arabic",
+      bodySize: 14,
+      headerSize: 17,
+      pdfSize: 27,
+      lineHeight: 1.8
+    },
+    display: { pageWidth: 1240, zoom: 1.0 },
+    pdf: {
+      linesPerPage: 20,
+      jpegQuality: 0.9,
+      pageSize: "A4",
+      fileName: "تعلية_{fileNo}",
+      dateFormat: "dd/MM/yyyy"
+    },
+    whatsapp: {
+      phone: WA_DEFAULT,
+      message: "تعلية اليوم — {owner} — {count} ملف",
+      attach: true
+    },
+    admin: { pin: ADMIN_PIN_DEFAULT, enableCompile: true, enableMerge: true },
+    meta: { version: 6 }
+  };
+}
+
+let settings = defaultSettings();
+
+function loadSettings(){
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw){
+      const saved = JSON.parse(raw);
+      const def = defaultSettings();
+      settings = Object.assign({}, def, saved);
+      for (const k of Object.keys(def)){
+        if (typeof def[k] === "object" && def[k] !== null){
+          settings[k] = Object.assign({}, def[k], saved[k] || {});
+        }
+      }
+    }
+  } catch(_){ settings = defaultSettings(); }
+}
+
+function saveSettings(){
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch(_){}
+}
+
+function applySettings(){
+  const root = document.documentElement;
+  root.style.setProperty("--font-family", `"${settings.fonts.family}", "Cairo", "Tahoma", sans-serif`);
+  root.style.setProperty("--body-size", settings.fonts.bodySize + "px");
+  root.style.setProperty("--header-size", settings.fonts.headerSize + "px");
+  root.style.setProperty("--line-height", settings.fonts.lineHeight);
+  root.style.setProperty("--zoom", settings.display.zoom);
+
+  const wmGrid = $("wmGrid");
+  if (wmGrid){
+    wmGrid.innerHTML = "";
+    for (let i = 0; i < 24; i++){
+      const d = document.createElement("div");
+      d.className = "watermark-text";
+      d.textContent = WM;
+      wmGrid.appendChild(d);
+    }
+  }
+}
+
+function defaultState(){
+  return {
+    committee: settings.identity.committee || "٢٥٢٢ لسنة ٢٠٢٥",
+    owner: "", region: "", fileNo: "",
+    date: todayArabic(),
+    lines: [],
+    sealed: false,
+    year: toAr(new Date().getFullYear())
+  };
+}
+
+let state = defaultState();
+
+// Live Speech State
+let rec = null, listening = false, manualStop = false;
+let restartTimer = null, autoSaveTimer = null;
+let sessionBaseText = "", sessionFinalText = "", lastProcessedResultIndex = -1;
+
+function updateYearFromDate(){
+  const m = toEn(state.date).match(/(\d{4})/);
+  state.year = m ? toAr(m[1]) : toAr(new Date().getFullYear());
+}
+
+function syncStateFromInputs(){
+  state.committee = ($("committeeNo").value || settings.identity.committee || "٢٥٢٢ لسنة ٢٠٢٥").trim();
+  state.owner = $("ownerName").value.trim();
+  state.region = $("regionName").value.trim();
+  state.fileNo = $("fileNumber").value.trim();
+  state.date = $("dateInput").value.trim();
+  updateYearFromDate();
+}
+
+function collectState(){
+  syncStateFromInputs();
+  return clone(state);
+}
+
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(_){}
+}
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw){
+      const saved = JSON.parse(raw);
+      state = Object.assign(defaultState(), saved);
+      if (!Array.isArray(state.lines)) state.lines = [];
+    }
+  } catch(_){ state = defaultState(); }
+  $("committeeNo").value = state.committee;
+  $("dateInput").value = state.date;
+  $("ownerName").value = state.owner;
+  $("regionName").value = state.region;
+  $("fileNumber").value = state.fileNo;
+}
+
+function persistAndRender(){
+  syncStateFromInputs();
+  saveState();
+  render();
+}
+
+function setStatus(msg){ $("statusText").textContent = msg; }
+
+function applySealedState(){
+  const sealed = state.sealed;
+  ["committeeNo","dateInput","ownerName","regionName","fileNumber","lineInput"].forEach(id => {
+    const el = $(id); if (el) el.disabled = sealed;
+  });
+  $("saveLineBtn").disabled = sealed;
+  $("toggleMicBtn").disabled = sealed;
+  document.querySelectorAll("[data-voice]").forEach(b => { b.disabled = sealed; });
+  $("finalizeBtn").textContent = sealed ? "🔓 إلغاء الاعتماد" : "🔒 تمت التعلية";
+  $("finalizeBtn").className = sealed ? "act ghost" : "act warn";
+  $("sealedBadge").style.display = sealed ? "inline-block" : "none";
+  if (sealed && listening) stopLiveMic(true);
+}
+
+function getClosing(st){ return applyTokens(settings.closing.text, st); }
+function fileFooterLabel(st, pageNo, totalPages){
+  return `${applyTokens(settings.identity.footer, st)} | صفحة ${toAr(pageNo)} من ${toAr(totalPages)}`;
+}
+
+function render(){
+  $("committeeLabel").textContent = state.committee;
+  $("linesCount").textContent = toAr(state.lines.length);
+
+  const list = $("linesList");
+  list.innerHTML = "";
+  if (!state.lines.length){
+    list.innerHTML = '<div class="lines-empty">لا توجد بنود محفوظة بعد</div>';
+  } else {
+    state.lines.forEach((line, idx) => {
+      const row = document.createElement("div");
+      row.className = "line-item";
+      const sp = document.createElement("span");
+      sp.textContent = `${toAr(idx+1)}- ${line}`;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button"; editBtn.className = "voice-mini";
+      editBtn.textContent = "✏️"; editBtn.title = "تعديل"; editBtn.disabled = state.sealed;
+      editBtn.onclick = () => {
+        $("lineInput").value = line;
+        sessionBaseText = line;
+        sessionFinalText = "";
+        state.lines.splice(idx, 1);
+        saveState(); render();
+        $("lineInput").focus();
+      };
+      const delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "voice-mini";
+      delBtn.textContent = "×"; delBtn.title = "حذف"; delBtn.disabled = state.sealed;
+      delBtn.onclick = () => { state.lines.splice(idx, 1); saveState(); render(); };
+      row.append(sp, editBtn, delBtn);
+      list.appendChild(row);
+    });
+  }
+
+  $("viewCommittee").textContent = state.committee;
+  $("viewDate").textContent = state.date;
+
+  const metaParts = [];
+  if (state.owner) metaParts.push(`<strong>الاسم:</strong> ${esc(state.owner)}`);
+  if (state.region) metaParts.push(`<strong>المنطقة:</strong> ${esc(state.region)}`);
+  if (state.fileNo) metaParts.push(`<strong>ملف:</strong> ${esc(toAr(state.fileNo))}`);
+  $("viewMeta").innerHTML = metaParts.join(" <span style='color:#cbd5e1'>|</span> ") || "—";
+
+  const ol = $("viewLines");
+  ol.innerHTML = "";
+  if (!state.lines.length){
+    const li = document.createElement("li");
+    li.style.color = "#9ca3af";
+    li.textContent = "لا توجد بنود مسجلة";
+    ol.appendChild(li);
+  } else {
+    state.lines.forEach(l => {
+      const li = document.createElement("li");
+      li.textContent = l;
+      ol.appendChild(li);
+    });
+  }
+
+  $("closingText").textContent = getClosing(state);
+  const totalPages = Math.max(1, Math.ceil(state.lines.length / Math.max(1, settings.pdf.linesPerPage)));
+  $("pageFooterMeta").textContent = fileFooterLabel(state, 1, totalPages);
+
+  applySealedState();
+  updateVaultCount();
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "preview") render();
+    if (btn.dataset.tab === "settings") renderSettings();
+  });
+});
+
+// Field listeners
+["committeeNo","ownerName","regionName","fileNumber"].forEach(id => {
+  const el = $(id);
+  el.addEventListener("input", persistAndRender);
+  el.addEventListener("change", persistAndRender);
+});
+
+$("dateInput").addEventListener("input", () => {
+  state.date = $("dateInput").value.trim();
+  updateYearFromDate(); saveState(); render();
+});
+$("dateInput").addEventListener("blur", () => {
+  if ($("dateInput").value.trim()){
+    $("dateInput").value = formatDateInputNoAutoFill($("dateInput").value);
+    persistAndRender();
+  }
+});
+$("fileNumber").addEventListener("input", () => {
+  const el = $("fileNumber");
+  const val = el.value;
+  const cursorFromEnd = val.length - (el.selectionStart || 0);
+  const fmt = toAr(toEn(val).replace(/[^0-9]/g, ""));
+  if (fmt !== val){
+    el.value = fmt;
+    const newPos = Math.max(0, fmt.length - cursorFromEnd);
+    try { el.setSelectionRange(newPos, newPos); } catch(_){}
+  }
+  persistAndRender();
+});
+
+// Voice per-field
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+document.querySelectorAll("[data-voice]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!SR || state.sealed){ setStatus("التعرف الصوتي غير مدعوم"); return; }
+    const r = new SR();
+    r.lang = settings.voice.lang || "ar-EG";
+    r.interimResults = false;
+    r.onresult = e => {
+      const txt = (e.results[0][0].transcript || "").trim();
+      const mode = btn.dataset.voice;
+      if (mode === "owner") $("ownerName").value = toAr(txt);
+      if (mode === "region") $("regionName").value = toAr(txt);
+      if (mode === "file"){
+        const digits = toEn(txt).replace(/[^0-9]/g, "");
+        $("fileNumber").value = toAr(toEn($("fileNumber").value) + digits);
+      }
+      if (mode === "date"){
+        $("dateInput").value = formatDateArabic(txt) || toAr(txt);
+      }
+      persistAndRender();
+      setStatus("تم الإدخال الصوتي ✓");
+    };
+    r.onerror = e => { if (e.error !== "aborted") setStatus("فشل الصوت: " + e.error); };
+    try { r.start(); setStatus("🎤 جاري الاستماع..."); } catch(_){}
+  });
+});
+
+// Live continuous mic with reliable restart, interim preview & single auto-save timer
+function clearLiveTimers(){
+  if (restartTimer){ clearTimeout(restartTimer); restartTimer = null; }
+  if (autoSaveTimer){ clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+  $("autoSaveCountdown").textContent = "";
+}
+
+function setLiveUi(isLive, badgeText, isErr){
+  listening = isLive;
+  $("micBadge").textContent = badgeText;
+  $("micBadge").classList.toggle("live", isLive && !isErr);
+  $("toggleMicBtn").textContent = isLive ? "⏹️ إيقاف التسجيل" : "🎤 تسجيل مباشر";
+  $("toggleMicBtn").className = isLive ? "act warn" : "act";
+  $("liveSessionInfo").textContent = isLive ? `الجلسة: مباشر (${settings.voice.lang || "ar-EG"})` : "الجلسة: متوقفة";
+}
+
+function stopLiveMic(isManual){
+  manualStop = !!isManual;
+  clearLiveTimers();
+  if (rec){
+    const current = rec;
+    rec = null;
+    try { current.onend = null; current.stop(); } catch(_){}
+  }
+  setLiveUi(false, "الميكروفون: متوقف", false);
+  $("liveInterim").textContent = "النص اللحظي سيظهر هنا أثناء التحدث...";
+  if (manualStop) setStatus("تم إيقاف التسجيل المباشر");
+}
+
+function commitLineText(txt, msg){
+  if (!txt) return;
+  state.lines.push(toAr(txt));
+  $("lineInput").value = "";
+  sessionBaseText = "";
+  sessionFinalText = "";
+  $("liveInterim").textContent = listening ? "جاري الاستماع..." : "النص اللحظي سيظهر هنا أثناء التحدث...";
+  saveState(); render();
+  setStatus(msg || "تم حفظ السطر ✓");
+}
+
+function scheduleLiveAutoSave(){
+  if (autoSaveTimer) clearTimeout(autoSaveTimer);
+  if (!settings.voice.autoSave || state.sealed) return;
+  const delay = Math.max(500, Number(settings.voice.silenceMs) || 1500);
+  $("autoSaveCountdown").textContent = `حفظ تلقائي بعد ${toAr((delay/1000).toFixed(1))} ث`;
+  autoSaveTimer = setTimeout(() => {
+    $("autoSaveCountdown").textContent = "";
+    const txt = toAr($("lineInput").value.trim());
+    if (!txt) return;
+    commitLineText(txt, "تم حفظ البند تلقائياً بعد الصمت ✓");
+  }, delay);
+}
+
+function createLiveRecognizer(){
+  const r = new SR();
+  r.lang = settings.voice.lang || "ar-EG";
+  r.continuous = settings.voice.continuous !== false;
+  r.interimResults = true;
+  r.maxAlternatives = 1;
+
+  r.onstart = () => {
+    lastProcessedResultIndex = -1;
+    setLiveUi(true, "الميكروفون: مباشر", false);
+    setStatus("🎙️ استماع مباشر نشط");
+  };
+
+  r.onresult = ev => {
+    let interim = "";
+    let newFinal = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++){
+      const res = ev.results[i];
+      const t = (res[0] && res[0].transcript ? res[0].transcript : "").trim();
+      if (!t) continue;
+      if (res.isFinal){
+        if (i > lastProcessedResultIndex){
+          lastProcessedResultIndex = i;
+          newFinal += (newFinal ? " " : "") + toAr(t);
+        }
+      } else {
+        interim += (interim ? " " : "") + toAr(t);
+      }
+    }
+
+    if (newFinal){
+      sessionFinalText = (sessionFinalText ? sessionFinalText + " " : "") + newFinal;
+      const combined = (sessionBaseText ? sessionBaseText + " " : "") + sessionFinalText;
+      $("lineInput").value = combined.trim();
+      saveState();
+      scheduleLiveAutoSave();
+    }
+
+    if (interim){
+      $("liveInterim").textContent = interim;
+      if (autoSaveTimer){ clearTimeout(autoSaveTimer); autoSaveTimer = null; $("autoSaveCountdown").textContent = ""; }
+    } else if (sessionFinalText){
+      $("liveInterim").textContent = "معتمد لحظياً: " + sessionFinalText;
+    }
+  };
+
+  r.onerror = e => {
+    if (e.error === "no-speech" || e.error === "aborted" || e.error === "network") return;
+    if (e.error === "not-allowed" || e.error === "service-not-allowed"){
+      stopLiveMic(true);
+      setLiveUi(false, "الميكروفون: مرفوض", true);
+      setStatus("❌ اسمح للميكروفون من إعدادات المتصفح");
+    }
+  };
+
+  r.onend = () => {
+    if (manualStop || !listening || state.sealed){
+      setLiveUi(false, "الميكروفون: متوقف", false);
+      return;
+    }
+    sessionBaseText = $("lineInput").value.trim();
+    sessionFinalText = "";
+    restartTimer = setTimeout(() => {
+      if (manualStop || !listening || state.sealed) return;
+      try {
+        rec = createLiveRecognizer();
+        rec.start();
+      } catch(_){
+        stopLiveMic(false);
+        setStatus("تعذر استئناف التسجيل المباشر");
+      }
+    }, 220);
+  };
+
+  return r;
+}
+
+async function startLiveMic(){
+  if (!SR){ setStatus("الميكروفون غير مدعوم"); return; }
+  if (state.sealed) return;
+
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(t => t.stop());
+    } catch(_){
+      setLiveUi(false, "الميكروفون: مرفوض", true);
+      setStatus("❌ تعذر الوصول للميكروفون");
+      return;
+    }
+  }
+
+  manualStop = false;
+  sessionBaseText = $("lineInput").value.trim();
+  sessionFinalText = "";
+  clearLiveTimers();
+  try {
+    rec = createLiveRecognizer();
+    rec.start();
+  } catch(_){
+    stopLiveMic(false);
+    setStatus("تعذر بدء التسجيل");
+  }
+}
+
+$("toggleMicBtn").addEventListener("click", () => {
+  if (listening) stopLiveMic(true);
+  else startLiveMic();
+});
+
+$("saveLineBtn").addEventListener("click", () => {
+  if (autoSaveTimer){ clearTimeout(autoSaveTimer); autoSaveTimer = null; $("autoSaveCountdown").textContent = ""; }
+  const txt = toAr($("lineInput").value.trim());
+  if (!txt){ setStatus("اكتب أو انطق السطر أولاً"); return; }
+  commitLineText(txt, "تم حفظ السطر ✓");
+});
+
+$("lineInput").addEventListener("input", () => {
+  if (!listening){
+    sessionBaseText = $("lineInput").value.trim();
+    sessionFinalText = "";
+  }
+  saveState();
+});
+
+$("lineInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){
+    e.preventDefault();
+    $("saveLineBtn").click();
+  }
+});
+
+$("finalizeBtn").addEventListener("click", () => {
+  state.sealed = !state.sealed;
+  saveState(); render();
+  setStatus(state.sealed ? "تم اعتماد التعلية ✓" : "تم إلغاء الاعتماد");
+});
+
+$("newFileBtn").addEventListener("click", () => {
+  if (state.lines.length > 0 || $("lineInput").value.trim()){
+    showConfirm("ملف جديد", "سيتم فقد البيانات الحالية. هل تريد المتابعة؟", resetFile);
+  } else resetFile();
+});
+
+function resetFile(){
+  stopLiveMic(true);
+  state = defaultState();
+  sessionBaseText = "";
+  sessionFinalText = "";
+  $("committeeNo").value = state.committee;
+  $("dateInput").value = state.date;
+  $("ownerName").value = "";
+  $("regionName").value = "";
+  $("fileNumber").value = "";
+  $("lineInput").value = "";
+  saveState(); render();
+  setStatus("تم فتح ملف جديد");
+}
+
+// Modals
+let confirmCb = null;
+function showConfirm(title, msg, cb){
+  $("confirmTitle").textContent = title;
+  $("confirmMessage").textContent = msg;
+  confirmCb = cb;
+  $("confirmModal").classList.add("show");
+}
+$("confirmOk").addEventListener("click", () => {
+  $("confirmModal").classList.remove("show");
+  if (confirmCb){ const cb = confirmCb; confirmCb = null; cb(); }
+});
+$("confirmCancel").addEventListener("click", () => {
+  $("confirmModal").classList.remove("show");
+  confirmCb = null;
+});
+
+let promptCb = null;
+function showPrompt(title, placeholder, cb, isPassword){
+  $("promptTitle").textContent = title;
+  $("promptInput").placeholder = placeholder || "";
+  $("promptInput").type = isPassword ? "password" : "text";
+  $("promptInput").value = "";
+  $("promptMsg").textContent = "";
+  promptCb = cb;
+  $("promptModal").classList.add("show");
+  setTimeout(() => $("promptInput").focus(), 50);
+}
+$("promptOk").addEventListener("click", () => {
+  const val = $("promptInput").value;
+  $("promptModal").classList.remove("show"); // Fixed: close modal on submit
+  if (promptCb){ const cb = promptCb; promptCb = null; cb(val); }
+});
+$("promptCancel").addEventListener("click", () => {
+  $("promptModal").classList.remove("show");
+  promptCb = null;
+});
+$("promptInput").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); $("promptOk").click(); }
+});
+
+function showLoader(text){ $("loaderText").textContent = text || "جاري التوليد..."; $("loaderOverlay").classList.add("show"); }
+function hideLoader(){ $("loaderOverlay").classList.remove("show"); }
+
+// IndexedDB Vault
+function openVault(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)){
+        db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function vaultAdd(item){
+  try {
+    const db = await openVault();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).add(item);
+      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+    });
+  } catch(_){}
+}
+async function vaultGetAll(){
+  try {
+    const db = await openVault();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  } catch(_){ return []; }
+}
+async function vaultGetToday(){
+  const all = await vaultGetAll();
+  const today = getDayKey();
+  return all.filter(i => i.dayKey === today);
+}
+async function vaultClear(){
+  try {
+    const db = await openVault();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+    });
+  } catch(_){}
+}
+async function updateVaultCount(){
+  try {
+    const list = await vaultGetAll();
+    $("vaultCount").textContent = toAr(list.length);
+  } catch(_){ $("vaultCount").textContent = "٠"; }
+}
+
+// Settings UI
+function renderSettings(){
+  const scroll = $("settingsScroll");
+  scroll.innerHTML = "";
+  scroll.appendChild(buildGroup("الهوية والترويسة", [
+    fieldText("رقم اللجنة", settings.identity.committee, v => settings.identity.committee = v),
+    fieldText("اسم الجهة", settings.identity.agency, v => settings.identity.agency = v),
+    fieldText("نص الترويسة", settings.identity.header, v => settings.identity.header = v),
+    fieldText("نص التذييل", settings.identity.footer, v => settings.identity.footer = v, "يدعم {fileNo}, {year}")
+  ]));
+  scroll.appendChild(buildGroup("نص الإغلاق القانوني", [
+    fieldTextarea("نص الإغلاق", settings.closing.text, v => settings.closing.text = v,
+      "يدعم {committee}, {owner}, {region}, {fileNo}, {date}, {year}")
+  ]));
+  scroll.appendChild(buildGroup("الصوت", [
+    fieldSelect("اللغة", settings.voice.lang, [
+      ["ar-EG","مصري (ar-EG)"],["ar-SA","سعودي (ar-SA)"],["ar-AE","إماراتي (ar-AE)"]
+    ], v => settings.voice.lang = v),
+    fieldSwitch("تسجيل مستمر", settings.voice.continuous, v => settings.voice.continuous = v),
+    fieldSwitch("حفظ تلقائي للبنود", settings.voice.autoSave, v => settings.voice.autoSave = v),
+    fieldRange("مدة الصمت (ms)", settings.voice.silenceMs, 500, 3000, 100, v => settings.voice.silenceMs = v)
+  ]));
+  scroll.appendChild(buildGroup("الخط والعرض", [
+    fieldSelect("عائلة الخط", settings.fonts.family, [
+      ["Noto Naskh Arabic","Noto Naskh Arabic"],["Cairo","Cairo"],["Tahoma","Tahoma"],["Amiri","Amiri"]
+    ], v => settings.fonts.family = v),
+    fieldRange("حجم خط البنود", settings.fonts.bodySize, 10, 20, 1, v => settings.fonts.bodySize = v),
+    fieldRange("حجم خط الترويسة", settings.fonts.headerSize, 12, 24, 1, v => settings.fonts.headerSize = v),
+    fieldRange("حجم خط PDF", settings.fonts.pdfSize, 16, 40, 1, v => settings.fonts.pdfSize = v),
+    fieldRange("تباعد الأسطر", settings.fonts.lineHeight, 1.2, 2.5, 0.1, v => settings.fonts.lineHeight = v),
+    fieldRange("عرض الصفحة (px)", settings.display.pageWidth, 800, 1600, 20, v => settings.display.pageWidth = v),
+    fieldRange("تكبير الشاشة (Zoom)", settings.display.zoom, 0.8, 1.3, 0.05, v => settings.display.zoom = v)
+  ]));
+  scroll.appendChild(buildGroup("PDF والتصدير", [
+    fieldRange("عدد البنود/صفحة", settings.pdf.linesPerPage, 10, 30, 1, v => settings.pdf.linesPerPage = v),
+    fieldRange("جودة JPEG", settings.pdf.jpegQuality, 0.6, 1.0, 0.05, v => settings.pdf.jpegQuality = v),
+    fieldSelect("حجم الصفحة", settings.pdf.pageSize, [["A4","A4 (595x842)"],["Letter","Letter (612x792)"]], v => settings.pdf.pageSize = v),
+    fieldText("قالب اسم الملف", settings.pdf.fileName, v => settings.pdf.fileName = v, "يدعم {fileNo}, {owner}, {date}")
+  ]));
+  scroll.appendChild(buildGroup("واتساب والمشاركة", [
+    fieldText("رقم واتساب المشرف", settings.whatsapp.phone, v => settings.whatsapp.phone = toEn(v).replace(/[^0-9]/g, "")),
+    fieldTextarea("قالب نص الرسالة", settings.whatsapp.message, v => settings.whatsapp.message = v, "يدعم {owner}, {count}"),
+    fieldSwitch("إرفاق PDF", settings.whatsapp.attach, v => settings.whatsapp.attach = v)
+  ]));
+  scroll.appendChild(buildGroup("المشرف", [
+    fieldText("رمز PIN", settings.admin.pin, v => settings.admin.pin = v, "الرقم السري لفتح وضع المشرف"),
+    fieldSwitch("تفعيل التجميع", settings.admin.enableCompile, v => settings.admin.enableCompile = v),
+    fieldSwitch("تفعيل دمج الفريق", settings.admin.enableMerge, v => settings.admin.enableMerge = v)
+  ]));
+}
+
+function buildGroup(title, rows){
+  const g = document.createElement("div");
+  g.className = "settings-group";
+  const h = document.createElement("h3"); h.textContent = title;
+  g.appendChild(h);
+  rows.forEach(r => g.appendChild(r));
+  return g;
+}
+function fieldText(label, value, onChange, hint){
+  const row = document.createElement("div"); row.className = "settings-row";
+  const l = document.createElement("label"); l.textContent = label;
+  if (hint){ const sp = document.createElement("span"); sp.className = "hint"; sp.textContent = hint; l.appendChild(sp); }
+  const inp = document.createElement("input"); inp.type = "text"; inp.value = value || "";
+  inp.addEventListener("input", () => onChange(inp.value));
+  row.append(l, inp); return row;
+}
+function fieldTextarea(label, value, onChange, hint){
+  const row = document.createElement("div"); row.className = "settings-row"; row.style.gridTemplateColumns = "1fr";
+  const l = document.createElement("label"); l.textContent = label;
+  if (hint){ const sp = document.createElement("span"); sp.className = "hint"; sp.textContent = hint; l.appendChild(sp); }
+  const ta = document.createElement("textarea"); ta.value = value || ""; ta.style.minHeight = "80px";
+  ta.addEventListener("input", () => onChange(ta.value));
+  row.append(l, ta); return row;
+}
+function fieldSelect(label, value, options, onChange){
+  const row = document.createElement("div"); row.className = "settings-row";
+  const l = document.createElement("label"); l.textContent = label;
+  const sel = document.createElement("select");
+  options.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (v === value) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener("change", () => onChange(sel.value));
+  row.append(l, sel); return row;
+}
+function fieldSwitch(label, value, onChange){
+  const row = document.createElement("div"); row.className = "settings-row";
+  const l = document.createElement("label"); l.textContent = label;
+  const sw = document.createElement("label"); sw.className = "switch";
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!value;
+  cb.addEventListener("change", () => onChange(cb.checked));
+  const sl = document.createElement("span"); sl.className = "slider";
+  sw.append(cb, sl); row.append(l, sw); return row;
+}
+function fieldRange(label, value, min, max, step, onChange){
+  const row = document.createElement("div"); row.className = "settings-row";
+  const l = document.createElement("label"); l.textContent = label;
+  const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.alignItems = "center";
+  const inp = document.createElement("input"); inp.type = "range"; inp.min = min; inp.max = max; inp.step = step; inp.value = value;
+  const val = document.createElement("span"); val.className = "range-val"; val.textContent = value;
+  inp.addEventListener("input", () => { const v = parseFloat(inp.value); val.textContent = v; onChange(v); });
+  wrap.append(inp, val); row.append(l, wrap); return row;
+}
+
+$("applySettingsBtn").addEventListener("click", () => { saveSettings(); applySettings(); render(); setStatus("تم تطبيق الإعدادات ✓"); });
+$("resetSettingsBtn").addEventListener("click", () => {
+  showConfirm("إعادة تعيين", "سيتم إرجاع كل الإعدادات للوضع الافتراضي. متابعة؟", () => {
+    settings = defaultSettings(); saveSettings(); applySettings(); renderSettings(); render();
+    setStatus("تم إعادة تعيين الإعدادات ✓");
+  });
+});
+$("exportSettingsBtn").addEventListener("click", () => {
+  saveFile("taalia_settings.json", "application/json", new TextEncoder().encode(JSON.stringify(settings, null, 2)));
+  setStatus("تم تصدير الإعدادات ✓");
+});
+$("importSettingsBtn").addEventListener("click", () => $("importSettingsInput").click());
+$("importSettingsInput").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    settings = Object.assign(defaultSettings(), JSON.parse(await f.text()));
+    saveSettings(); applySettings(); renderSettings(); render();
+    setStatus("تم استيراد الإعدادات ✓");
+  } catch(err){ setStatus("فشل استيراد الإعدادات: " + err.message); }
+  e.target.value = "";
+});
+
+// File saving & PDF builder
+function bytesToB64(bytes){
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+function b64ToBytes(b64){
+  const bin = atob(b64), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function latin1Bytes(str){
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+  return out;
+}
+
+async function saveFile(name, mime, bytesOrBlob){
+  if (window.TaaliaBridge && typeof window.TaaliaBridge.saveBase64File === "function"){
+    try {
+      const bytes = bytesOrBlob instanceof Blob ? new Uint8Array(await bytesOrBlob.arrayBuffer())
+        : bytesOrBlob instanceof Uint8Array ? bytesOrBlob
+        : bytesOrBlob instanceof ArrayBuffer ? new Uint8Array(bytesOrBlob)
+        : new TextEncoder().encode(String(bytesOrBlob));
+      window.TaaliaBridge.saveBase64File(name, mime, bytesToB64(bytes));
+      return true;
+    } catch(_){}
+  }
+  const blob = bytesOrBlob instanceof Blob ? bytesOrBlob
+    : bytesOrBlob instanceof Uint8Array ? new Blob([bytesOrBlob], { type: mime })
+    : bytesOrBlob instanceof ArrayBuffer ? new Blob([bytesOrBlob], { type: mime })
+    : new Blob([String(bytesOrBlob)], { type: mime });
+
+  if (navigator.canShare){
+    try {
+      const file = new File([blob], name, { type: mime });
+      if (navigator.canShare({ files: [file] })){
+        await navigator.share({ files: [file], title: name });
+        return true;
+      }
+    } catch(e){ if (e && e.name === "AbortError") return true; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
+}
+
+function safeBase(st){
+  return toEn(applyTokens(settings.pdf.fileName || "تعلية_{fileNo}", st))
+    .replace(/[\\/:*?"<>|\s]+/g, "_").replace(/_+/g, "_") || "ملف";
+}
+
+function wrapRtl(ctx, text, x, y, maxW, lh){
+  ctx.textAlign = "right"; ctx.direction = "rtl";
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  let line = "", cy = y;
+  for (const w of words){
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, cy); line = w; cy += lh; }
+    else line = test;
+  }
+  if (line) ctx.fillText(line, x, cy);
+  return cy + lh;
+}
+
+function measureRtlHeight(ctx, text, maxW, lh){
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  if (!words.length) return lh;
+  let line = "", lines = 0;
+  for (const w of words){
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > maxW && line){ lines++; line = w; }
+    else line = test;
+  }
+  if (line) lines++;
+  return Math.max(1, lines) * lh;
+}
+
+function paginateLinesForCanvas(ctx, lines, maxW, lh, maxHeight){
+  const pages = [];
+  let current = [], currentH = 0;
+  const lineSpacing = 8;
+  lines.forEach((line, idx) => {
+    const text = `${toAr(idx + 1)}- ${line}`;
+    const h = measureRtlHeight(ctx, text, maxW, lh) + lineSpacing;
+    if (current.length > 0 && currentH + h > maxHeight){ pages.push(current); current = []; currentH = 0; }
+    current.push({ text, height: h });
+    currentH += h;
+  });
+  if (current.length > 0) pages.push(current);
+  if (!pages.length) pages.push([]);
+  return pages;
+}
+
+function buildPageCanvas(st, pageLines, pageIdx, totalPages){
+  const W = settings.display.pageWidth || 1240;
+  const H = Math.round(W * 1.4142);
+  const isLast = pageIdx === totalPages - 1;
+  const fontFam = `"${settings.fonts.family}", "Cairo", "Tahoma", sans-serif`;
+
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.rotate(-32 * Math.PI / 180);
+  ctx.fillStyle = "rgba(17,24,39,0.038)";
+  ctx.font = `300 ${Math.round(W * 0.018)}px ${fontFam}`;
+  ctx.textAlign = "center"; ctx.direction = "ltr";
+  for (let y = -H; y <= H; y += Math.round(H * 0.08)){
+    for (let x = -W; x <= W; x += Math.round(W * 0.47)) ctx.fillText(WM, x, y);
+  }
+  ctx.restore();
+
+  const headH = Math.round(H * 0.052);
+  ctx.fillStyle = "#e5e7eb"; ctx.fillRect(0, 0, W, headH);
+  ctx.fillStyle = "#111827"; ctx.direction = "rtl"; ctx.textAlign = "right";
+  const headFont = Math.round(H * 0.0183);
+  ctx.font = `bold ${headFont}px ${fontFam}`;
+  ctx.fillText(`${settings.identity.header || "لجنة"} ${st.committee}`, W - 56, Math.round(headH * 0.62));
+  ctx.textAlign = "left"; ctx.font = `${Math.round(headFont * 0.72)}px ${fontFam}`;
+  ctx.fillText(st.date || "", 56, Math.round(headH * 0.6));
+
+  const metaH = Math.round(H * 0.041);
+  ctx.fillStyle = "#f9fafb"; ctx.fillRect(0, headH, W, metaH);
+  ctx.fillStyle = "#111827"; ctx.textAlign = "right";
+  ctx.font = `bold ${Math.round(headFont * 0.78)}px ${fontFam}`;
+  const meta = [];
+  if (st.owner) meta.push(`الاسم: ${st.owner}`);
+  if (st.region) meta.push(`المنطقة: ${st.region}`);
+  if (st.fileNo) meta.push(`ملف: ${toAr(st.fileNo)}`);
+  ctx.fillText(meta.join(" | ") || "—", W - 56, headH + Math.round(metaH * 0.65));
+
+  const bodyTop = headH + metaH;
+  const footH = isLast ? Math.round(H * 0.16) : Math.round(H * 0.05);
+  const footY = H - footH;
+  const bodyBottom = footY - 20;
+  const pdfFontSize = settings.fonts.pdfSize || 27;
+  const lh = Math.round(pdfFontSize * 1.7);
+  const padX = 56, maxW = W - padX * 2;
+
+  ctx.fillStyle = "#111827"; ctx.font = `${pdfFontSize}px ${fontFam}`;
+  ctx.direction = "rtl"; ctx.textAlign = "right";
+  let y = bodyTop + lh;
+
+  if (!pageLines || !pageLines.length){
+    if (pageIdx === 0){
+      ctx.fillStyle = "#9ca3af"; ctx.font = `italic ${pdfFontSize}px ${fontFam}`;
+      ctx.fillText("لا توجد بنود مسجلة", W - padX, y);
+    }
+  } else {
+    for (const item of pageLines){
+      if (y + item.height > bodyBottom) break;
+      y = wrapRtl(ctx, item.text, W - padX, y, maxW, lh) + 8;
+    }
+  }
+
+  ctx.fillStyle = "#e5e7eb"; ctx.fillRect(0, footY, W, footH);
+  ctx.fillStyle = "#111827"; ctx.textAlign = "right";
+  if (isLast){
+    ctx.font = `bold ${Math.round(headFont * 0.85)}px ${fontFam}`;
+    wrapRtl(ctx, getClosing(st), W - padX, footY + Math.round(lh * 0.75), maxW, Math.round(lh * 0.75));
+  }
+  ctx.font = `bold ${Math.round(headFont * 0.72)}px ${fontFam}`;
+  ctx.fillStyle = "#374151";
+  ctx.fillText(fileFooterLabel(st, pageIdx + 1, totalPages), W - padX, H - Math.round(H * 0.012));
+  return c;
+}
+
+function generatePagesForState(st){
+  const W = settings.display.pageWidth || 1240;
+  const H = Math.round(W * 1.4142);
+  const pdfFontSize = settings.fonts.pdfSize || 27;
+  const lh = Math.round(pdfFontSize * 1.7);
+  const maxW = W - 112;
+  const bodyTop = Math.round(H * 0.052) + Math.round(H * 0.041);
+  const footHLarge = Math.round(H * 0.16);
+  const footHSmall = Math.round(H * 0.05);
+  const fontFam = `"${settings.fonts.family}", "Cairo", "Tahoma", sans-serif`;
+
+  const tmpC = document.createElement("canvas"); tmpC.width = W; tmpC.height = H;
+  const tmpCtx = tmpC.getContext("2d"); tmpCtx.font = `${pdfFontSize}px ${fontFam}`;
+
+  const allPages = paginateLinesForCanvas(tmpCtx, st.lines || [], maxW, lh, H - footHLarge - bodyTop - 20);
+  const finalPages = [];
+  let carry = [];
+  for (let i = 0; i < allPages.length; i++){
+    const isLast = i === allPages.length - 1;
+    const pageMaxH = isLast ? (H - footHLarge - bodyTop - 20) : (H - footHSmall - bodyTop - 20);
+    const items = carry.concat(allPages[i]);
+    carry = [];
+    const pageItems = [];
+    let hSum = 0;
+    for (const it of items){
+      if (pageItems.length > 0 && hSum + it.height > pageMaxH) carry.push(it);
+      else { pageItems.push(it); hSum += it.height; }
+    }
+    finalPages.push(pageItems);
+  }
+  while (carry.length > 0){
+    const pageMaxH = H - footHLarge - bodyTop - 20;
+    const pageItems = [], nextCarry = [];
+    let hSum = 0;
+    for (const it of carry){
+      if (pageItems.length > 0 && hSum + it.height > pageMaxH) nextCarry.push(it);
+      else { pageItems.push(it); hSum += it.height; }
+    }
+    finalPages.push(pageItems);
+    carry = nextCarry;
+  }
+
+  return finalPages.map((p, i) => buildPageCanvas(st, p, i, finalPages.length));
+}
+
+function canvasesToPdfBytes(canvases){
+  const pageW = settings.pdf.pageSize === "Letter" ? 612 : 595;
+  const pageH = settings.pdf.pageSize === "Letter" ? 792 : 842;
+  const quality = settings.pdf.jpegQuality || 0.9;
+
+  const pages = canvases.map(c => {
+    const b64 = c.toDataURL("image/jpeg", quality).split(",")[1];
+    return { bytes: b64ToBytes(b64), w: c.width, h: c.height };
+  });
+
+  const parts = [], offsets = [0];
+  let total = 0;
+  const pushBytes = u => { parts.push(u); total += u.length; };
+  const pushStr = s => pushBytes(latin1Bytes(s));
+
+  pushBytes(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+  const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
+  offsets.push(total); pushStr("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n");
+  offsets.push(total); pushStr(`2 0 obj << /Type /Pages /Kids [${kids}] /Count ${pages.length} >> endobj\n`);
+
+  pages.forEach((p, i) => {
+    const pid = 3 + i * 3, iid = pid + 1, cid = pid + 2;
+    const cnt = `q ${pageW} 0 0 ${pageH} 0 0 cm /Im${i} Do Q`;
+    offsets.push(total);
+    pushStr(`${pid} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >> endobj\n`);
+    offsets.push(total);
+    pushStr(`${iid} 0 obj << /Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /BitsPerComponent 8 /Width ${p.w} /Height ${p.h} /Filter /DCTDecode /Length ${p.bytes.length} >> stream\n`);
+    pushBytes(p.bytes);
+    pushStr("\nendstream\nendobj\n");
+    offsets.push(total);
+    pushStr(`${cid} 0 obj << /Length ${cnt.length} >> stream\n${cnt}\nendstream\nendobj\n`);
+  });
+
+  const xref = total, objN = 2 + pages.length * 3;
+  pushStr(`xref\n0 ${objN + 1}\n0000000000 65535 f \n`);
+  for (let i = 1; i <= objN; i++) pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+  pushStr(`trailer << /Size ${objN + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+
+  const out = new Uint8Array(total);
+  let pos = 0;
+  for (const u of parts){ out.set(u, pos); pos += u.length; }
+  return out;
+}
+
+async function exportPdf(){
+  showLoader("جاري توليد PDF...");
+  try {
+    const st = collectState();
+    const canvases = generatePagesForState(st);
+    const pdfBytes = canvasesToPdfBytes(canvases);
+    const name = `${safeBase(st)}.pdf`;
+    await vaultAdd({ name, bytes: pdfBytes, state: clone(st), createdAt: Date.now(), dayKey: getDayKey() });
+    await saveFile(name, "application/pdf", pdfBytes);
+    await updateVaultCount();
+    setStatus(`تم حفظ PDF (${toAr(canvases.length)} صفحة) ✓`);
+  } catch(e){ setStatus("فشل PDF: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function exportPng(){
+  showLoader("جاري توليد الصور...");
+  try {
+    const st = collectState();
+    const canvases = generatePagesForState(st);
+    const safe = safeBase(st);
+    for (let i = 0; i < canvases.length; i++){
+      const name = canvases.length > 1 ? `${safe}_ص${toAr(i + 1)}.png` : `${safe}.png`;
+      const blob = await new Promise(resolve => canvases[i].toBlob(resolve, "image/png"));
+      if (blob) await saveFile(name, "image/png", blob);
+    }
+    setStatus(`تم حفظ ${toAr(canvases.length)} صورة PNG ✓`);
+  } catch(e){ setStatus("فشل PNG: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function exportWord(){
+  showLoader("جاري توليد Word...");
+  try {
+    const st = collectState();
+    const linesHtml = (st.lines.length ? st.lines : ["لا توجد بنود"]).map((l, i) => `<li>${esc(toAr(i + 1))}- ${esc(l)}</li>`).join("");
+    const metaHtml = [st.owner ? `<strong>الاسم:</strong> ${esc(st.owner)}` : "", st.region ? `<strong>المنطقة:</strong> ${esc(st.region)}` : "", st.fileNo ? `<strong>ملف:</strong> ${esc(toAr(st.fileNo))}` : ""].filter(Boolean).join(" | ");
+    const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:'${settings.fonts.family}',Tahoma,sans-serif;direction:rtl;padding:24px;line-height:${settings.fonts.lineHeight};color:#111827}.head{background:#e5e7eb;padding:10px 14px;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:14px}.meta{padding:6px 14px;border-bottom:1px solid #cbd5e1;margin-bottom:16px;font-weight:600}ol{padding-right:20px;font-size:${settings.fonts.bodySize}px}.foot{background:#e5e7eb;padding:12px 14px;margin-top:24px;font-weight:bold}</style></head><body><div class="head"><span>${esc(settings.identity.header || "لجنة")} ${esc(st.committee)}</span><span>${esc(st.date)}</span></div><div class="meta">${metaHtml || "—"}</div><ol>${linesHtml}</ol><div class="foot">${esc(getClosing(st))}</div></body></html>`;
+    await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
+    setStatus("تم حفظ Word ✓");
+  } catch(e){ setStatus("فشل Word: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function exportTxt(){
+  showLoader("جاري توليد TXT...");
+  try {
+    const st = collectState();
+    const lines = st.lines.length ? st.lines.map((l, i) => `${toAr(i + 1)}. ${l}`).join("\n") : "لا توجد بنود";
+    const txt = [`${settings.identity.header || "لجنة"} ${st.committee}`, `التاريخ: ${st.date}`, st.owner ? `الاسم: ${st.owner}` : "", st.region ? `المنطقة: ${st.region}` : "", st.fileNo ? `رقم الملف: ${toAr(st.fileNo)}` : "", "", "البنود:", lines, "", getClosing(st)].filter(Boolean).join("\n");
+    await saveFile(`${safeBase(st)}.txt`, "text/plain;charset=utf-8", new TextEncoder().encode("\ufeff" + txt));
+    setStatus("تم حفظ TXT ✓");
+  } catch(e){ setStatus("فشل TXT: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function shareCurrent(){
+  showLoader("جاري التجهيز...");
+  try {
+    const st = collectState();
+    const pdfBytes = canvasesToPdfBytes(generatePagesForState(st));
+    const name = `${safeBase(st)}.pdf`;
+    const file = new File([new Blob([pdfBytes], { type: "application/pdf" })], name, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: name, text: `تعلية — ${st.owner || ""}` }); setStatus("تمت المشاركة ✓"); return; }
+      catch(e){ if (e && e.name === "AbortError") return; }
+    }
+    await saveFile(name, "application/pdf", pdfBytes);
+    setStatus("تم حفظ PDF ✓");
+  } catch(e){ setStatus("فشل المشاركة: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function printCurrent(){
+  showLoader("جاري تجهيز الطباعة...");
+  try {
+    const st = collectState();
+    const pdfBytes = canvasesToPdfBytes(generatePagesForState(st));
+    const name = `${safeBase(st)}.pdf`;
+    if (window.TaaliaBridge && typeof window.TaaliaBridge.printBase64Pdf === "function"){
+      window.TaaliaBridge.printBase64Pdf(name, bytesToB64(pdfBytes));
+      setStatus("جاري الطباعة..."); return;
+    }
+    const url = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" }));
+    const iframe = document.createElement("iframe");
+    iframe.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    iframe.src = url; document.body.appendChild(iframe);
+    iframe.onload = () => {
+      try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch(_){ window.open(url, "_blank"); }
+      setTimeout(() => { URL.revokeObjectURL(url); iframe.remove(); }, 60000);
+    };
+    setStatus("جاري الطباعة...");
+  } catch(e){ setStatus("فشل الطباعة: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function compileDayPdf(){
+  showLoader("جاري تجميع ملفات اليوم...");
+  try {
+    const items = await vaultGetToday();
+    if (!items.length){ setStatus("لا توجد ملفات PDF مسجلة اليوم"); return; }
+    const allCanvases = [];
+    for (const item of items){ if (item.state) allCanvases.push(...generatePagesForState(item.state)); }
+    if (!allCanvases.length){ setStatus("لا توجد حالات محفوظة للتجميع"); return; }
+    const pdfBytes = canvasesToPdfBytes(allCanvases);
+    const st = collectState();
+    const safeOwner = (st.owner || "الجهاز").replace(/[\\/:*?"<>|\s]+/g, "_");
+    await saveFile(`تعلية_اليوم_${safeOwner}_${getDayKey()}.pdf`, "application/pdf", pdfBytes);
+    setStatus(`تم تجميع ${toAr(items.length)} ملف (${toAr(allCanvases.length)} صفحة) ✓`);
+  } catch(e){ setStatus("فشل التجميع: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+async function sendWa(){
+  showLoader("جاري التجهيز...");
+  try {
+    let items = await vaultGetToday();
+    if (!items.length){ hideLoader(); await exportPdf(); items = await vaultGetToday(); showLoader("جاري التجهيز..."); }
+    if (!items.length){ setStatus("لا يوجد ملف للإرسال"); return; }
+    const allCanvases = [];
+    for (const item of items){ if (item.state) allCanvases.push(...generatePagesForState(item.state)); }
+    const pdfBytes = canvasesToPdfBytes(allCanvases);
+    const st = collectState();
+    const safeOwner = (st.owner || "الجهاز").replace(/[\\/:*?"<>|\s]+/g, "_");
+    const name = `تعلية_اليوم_${safeOwner}.pdf`;
+    const msg = applyTokens(settings.whatsapp.message, st, { count: toAr(items.length) });
+    const phone = toEn(settings.whatsapp.phone || WA_DEFAULT).replace(/[^0-9]/g, "");
+    if (window.TaaliaBridge && typeof window.TaaliaBridge.sendPdfToWhatsApp === "function"){
+      window.TaaliaBridge.sendPdfToWhatsApp(name, bytesToB64(pdfBytes), phone, msg);
+      setStatus("تم الإرسال عبر واتساب ✓"); return;
+    }
+    const file = new File([new Blob([pdfBytes], { type: "application/pdf" })], name, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: name, text: msg }); setStatus("تم الإرسال عبر واتساب ✓"); return; }
+      catch(e){ if (e && e.name === "AbortError") return; }
+    }
+    await saveFile(name, "application/pdf", pdfBytes);
+    setTimeout(() => window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg + "\n(أرفق الملف المحفوظ)")}`, "_blank"), 600);
+    setStatus("تم حفظ PDF — واتساب مفتوح");
+  } catch(e){ setStatus("فشل الإرسال: " + (e.message || e)); }
+  finally { hideLoader(); }
+}
+
+function openAdminModal(){
+  if (!settings.admin.enableMerge){ setStatus("دمج الفريق معطّل من الإعدادات"); return; }
+  showPrompt("رمز المشرف", "أدخل الرقم السري", val => {
+    if (val !== settings.admin.pin){ setStatus("الرقم السري غير صحيح"); return; }
+    $("adminMergeModal").classList.add("show");
+    $("adminMergeMsg").textContent = "";
+    $("teamPdfInput").value = "";
+    $("teamPdfCount").textContent = "لم يتم اختيار ملفات بعد";
+  }, true);
+}
+
+async function mergeTeamPdfs(){
+  const files = Array.from($("teamPdfInput").files || []);
+  if (!files.length){ $("adminMergeMsg").textContent = "اختر ملفات PDF أولاً"; return; }
+  try {
+    $("adminMergeMsg").textContent = "جاري الدمج...";
+    const allImages = [];
+    for (const f of files){
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      allImages.push(...extractJpegStreams(bytes));
+    }
+    if (!allImages.length){ $("adminMergeMsg").textContent = "لم يتم العثور على صفحات مدمجة"; return; }
+    const canvases = [];
+    for (const img of allImages){
+      const url = URL.createObjectURL(new Blob([img.bytes], { type: "image/jpeg" }));
+      try {
+        const im = await new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url; });
+        const c = document.createElement("canvas"); c.width = img.w; c.height = img.h;
+        c.getContext("2d").drawImage(im, 0, 0);
+        canvases.push(c);
+      } finally { URL.revokeObjectURL(url); }
+    }
+    await saveFile(`تعلية_مجمعة_${getDayKey()}.pdf`, "application/pdf", canvasesToPdfBytes(canvases));
+    $("adminMergeMsg").textContent = `تم الدمج والحفظ (${toAr(files.length)} ملف) ✓`;
+    setStatus("تم دمج ملفات الفريق ✓");
+  } catch(e){ $("adminMergeMsg").textContent = "فشل الدمج: " + (e.message || e); }
+}
+
+function extractJpegStreams(bytes){
+  const images = [];
+  let i = 0;
+  while (i < bytes.length - 1){
+    if (bytes[i] === 0xFF && bytes[i+1] === 0xD8){
+      let j = i + 2, end = -1;
+      while (j < bytes.length - 1){
+        if (bytes[j] === 0xFF && bytes[j+1] === 0xD9) end = j + 2;
+        j++;
+      }
+      if (end > i + 2){
+        const jpeg = bytes.slice(i, end);
+        const dim = parseJpegDims(jpeg);
+        if (dim && jpeg.length > 100){ images.push({ bytes: jpeg, w: dim.w, h: dim.h }); i = end; continue; }
+      }
+    }
+    i++;
+  }
+  return images;
+}
+
+function parseJpegDims(jpeg){
+  for (let i = 0; i < jpeg.length - 9; i++){
+    if (jpeg[i] === 0xFF && (jpeg[i+1] === 0xC0 || jpeg[i+1] === 0xC1 || jpeg[i+1] === 0xC2)){
+      return { h: (jpeg[i+5] << 8) | jpeg[i+6], w: (jpeg[i+7] << 8) | jpeg[i+8] };
+    }
+  }
+  return null;
+}
+
+$("exportPdfBtn").addEventListener("click", exportPdf);
+$("exportPngBtn").addEventListener("click", exportPng);
+$("exportWordBtn").addEventListener("click", exportWord);
+$("exportTxtBtn").addEventListener("click", exportTxt);
+$("shareBtn").addEventListener("click", shareCurrent);
+$("printBtn").addEventListener("click", printCurrent);
+$("compileDayBtn").addEventListener("click", compileDayPdf);
+$("sendWaBtn").addEventListener("click", sendWa);
+$("clearVaultBtn").addEventListener("click", () => {
+  showConfirm("تفريغ المخزن", "سيتم حذف كل ملفات PDF من المخزن. متابعة؟", async () => {
+    await vaultClear(); await updateVaultCount(); setStatus("تم تفريغ المخزن ✓");
+  });
+});
+$("adminMergeBtn").addEventListener("click", openAdminModal);
+$("closeAdminBtn").addEventListener("click", () => $("adminMergeModal").classList.remove("show"));
+$("mergeTeamPdfsBtn").addEventListener("click", mergeTeamPdfs);
+$("teamPdfInput").addEventListener("change", () => {
+  const n = $("teamPdfInput").files ? $("teamPdfInput").files.length : 0;
+  $("teamPdfCount").textContent = `تم اختيار ${toAr(n)} ملف PDF`;
+});
+
+window.addEventListener("beforeunload", () => { if (listening) stopLiveMic(true); });
+
+(async function boot(){
+  try {
+    loadSettings(); applySettings(); loadState(); render();
+    await updateVaultCount();
+    setStatus("جاهز ✓");
+  } catch(e){ setStatus("خطأ في التهيئة: " + (e.message || e)); }
+})();
+})();
+</script>
+</body>
+</html>
