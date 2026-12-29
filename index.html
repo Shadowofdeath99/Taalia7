@@ -210,6 +210,49 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
     print-color-adjust:exact;
   }
 }
+
+/* TAALIA7_NAVY_ORANGE_START */
+:root {
+  --bg: #0b172a;
+  --panel: #10203a;
+  --card: #132542;
+  --ink: #ff9436;
+  --text: #ff9436;
+  --muted: #f59e0b;
+  --accent: #ff7a00;
+  --line: #29466e;
+}
+html, body, .app-shell, .view-pane, .settings-layout, .settings-scroll, .settings-group,
+.actions-row, .header-bar, .mic-strip, .modal, .modal-card {
+  background-color: #0b172a !important;
+  color: #ff9436 !important;
+  border-color: #29466e !important;
+}
+body, body * {
+  color: #ff9436 !important;
+}
+input, textarea, select, button, .tab-btn, .act, .badge {
+  background-color: #10203a !important;
+  color: #ff9436 !important;
+  border-color: #355887 !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #d97706 !important;
+  opacity: 0.85;
+}
+.tab-btn.active, .act:not(.ghost) {
+  background-color: #ff7a00 !important;
+  color: #0b172a !important;
+  border-color: #ff9436 !important;
+  font-weight: 700;
+}
+@media print {
+  html, body, body * {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
+/* TAALIA7_NAVY_ORANGE_END */
 </style>
 <!-- PWA_START -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
