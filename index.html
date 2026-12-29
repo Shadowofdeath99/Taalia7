@@ -1588,7 +1588,7 @@ function generatePagesForState(st){
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
-</script>
+<\/script>
 <!-- PWA_SW_END -->
 </body></html>`;
       await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
