@@ -1395,8 +1395,11 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
 function taalia7ToArDigits(v){
   return String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 }
+function taalia7FromArDigits(s){
+  return String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
 function taalia7Tafqeet(num){
-  num = Math.max(0, Math.floor(Number(num) || 0));
+  num = Math.max(0, Math.min(999, Math.floor(Number(num) || 0)));
   if (num === 0) return "صفر";
   const ones = ["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
   const tens = ["","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
@@ -1415,17 +1418,24 @@ function taalia7Tafqeet(num){
     if (u) out.push(ones[u]);
     if (t) out.push(tens[t]);
   }
-  return out.join(" و");
+  return out.join(" و").trim();
 }
 function taalia7GetLastNum(state){
   const arr = Array.isArray(state?.items) ? state.items : (Array.isArray(state?.lines) ? state.lines : []);
   let maxN = 0;
   for (const it of arr){
-    const s = typeof it === "string" ? it : (it?.text || it?.label || it?.title || "");
-    const m = s.match(/(\d+|[٠-٩]+)/);
-    if (m){
-      const n = parseInt(m[1].replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)), 10);
+    const raw = typeof it === "string" ? it : (it?.text || it?.label || it?.title || "");
+    const norm = taalia7FromArDigits(raw).trim();
+    const headMatch = norm.match(/^\s*(\d{1,3})\s*[-–—:.\)]/);
+    if (headMatch){
+      const n = parseInt(headMatch[1], 10);
       if (n > maxN) maxN = n;
+      continue;
+    }
+    const nums = [...norm.matchAll(/\b(\d{1,3})\b/g)].map(m => parseInt(m[1], 10));
+    if (nums.length){
+      const last = nums[nums.length - 1];
+      if (last > maxN) maxN = last;
     }
   }
   return maxN || arr.length || 0;
@@ -1436,7 +1446,8 @@ function getSignoffProofText(state){
   const now = new Date();
   const d = [now.getDate(), now.getMonth()+1, now.getFullYear()].map(n => String(n).padStart(2,"0")).join("/");
   const n = taalia7GetLastNum(state);
-  return `تم التحرير بتاريخ ${taalia7ToArDigits(d)}، والتعلية شاملة ${taalia7ToArDigits(n)} (${taalia7Tafqeet(n)}) بندًا.`;
+  const words = taalia7Tafqeet(n).replace(/^[\sو]+/, "");
+  return `\u200fتم التحرير بتاريخ ${taalia7ToArDigits(d)}، والتعلية شاملة ${taalia7ToArDigits(n)} (${words}) بندًا.`;
 }
 
 function generatePagesForState(st){
