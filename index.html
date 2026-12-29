@@ -212,7 +212,7 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
 }
 
 /* TAALIA7_NAVY_ORANGE_START */
-:root {
+html[data-theme="navy-orange"] {
   --bg: #0b172a;
   --panel: #10203a;
   --card: #132542;
@@ -222,37 +222,57 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
   --accent: #ff7a00;
   --line: #29466e;
 }
-html, body, .app-shell, .view-pane, .settings-layout, .settings-scroll, .settings-group,
-.actions-row, .header-bar, .mic-strip, .modal, .modal-card {
+html[data-theme="navy-orange"] body,
+html[data-theme="navy-orange"] .app-shell,
+html[data-theme="navy-orange"] .view-pane,
+html[data-theme="navy-orange"] .settings-layout,
+html[data-theme="navy-orange"] .settings-scroll,
+html[data-theme="navy-orange"] .settings-group,
+html[data-theme="navy-orange"] .actions-row,
+html[data-theme="navy-orange"] .header-bar,
+html[data-theme="navy-orange"] .mic-strip,
+html[data-theme="navy-orange"] .modal,
+html[data-theme="navy-orange"] .modal-card {
   background-color: #0b172a !important;
   color: #ff9436 !important;
   border-color: #29466e !important;
 }
-body, body * {
+html[data-theme="navy-orange"] body,
+html[data-theme="navy-orange"] body * {
   color: #ff9436 !important;
 }
-input, textarea, select, button, .tab-btn, .act, .badge {
+html[data-theme="navy-orange"] input,
+html[data-theme="navy-orange"] textarea,
+html[data-theme="navy-orange"] select,
+html[data-theme="navy-orange"] button,
+html[data-theme="navy-orange"] .tab-btn,
+html[data-theme="navy-orange"] .act,
+html[data-theme="navy-orange"] .badge {
   background-color: #10203a !important;
   color: #ff9436 !important;
   border-color: #355887 !important;
 }
-input::placeholder, textarea::placeholder {
+html[data-theme="navy-orange"] input::placeholder,
+html[data-theme="navy-orange"] textarea::placeholder {
   color: #d97706 !important;
   opacity: 0.85;
 }
-.tab-btn.active, .act:not(.ghost) {
+html[data-theme="navy-orange"] .tab-btn.active,
+html[data-theme="navy-orange"] .act:not(.ghost) {
   background-color: #ff7a00 !important;
   color: #0b172a !important;
   border-color: #ff9436 !important;
   font-weight: 700;
 }
 @media print {
-  html, body, body * {
+  html[data-theme="navy-orange"] body,
+  html[data-theme="navy-orange"] body * {
     background: #ffffff !important;
     color: #111827 !important;
   }
 }
 /* TAALIA7_NAVY_ORANGE_END */
+
 </style>
 <!-- PWA_START -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1633,6 +1653,48 @@ function generatePagesForState(st){
   }
 <\/script>
 <!-- PWA_SW_END -->
+<!-- TAALIA7_THEME_SWITCHER -->
+<script>
+(function () {
+  const KEY = "taalia7_theme_mode";
+  function getTheme() {
+    try { return localStorage.getItem(KEY) === "light" ? "light" : "navy-orange"; }
+    catch (_) { return "navy-orange"; }
+  }
+  function applyTheme(mode) {
+    const val = mode === "light" ? "light" : "navy-orange";
+    document.documentElement.setAttribute("data-theme", val);
+    try { localStorage.setItem(KEY, val); } catch (_) {}
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) {
+      btn.textContent = val === "navy-orange" ? "☀️ الوضع الفاتح" : "🌑 كحلي / برتقالي";
+      btn.setAttribute("aria-pressed", String(val === "navy-orange"));
+    }
+  }
+  applyTheme(getTheme());
+  function mountBtn() {
+    if (document.getElementById("themeToggleBtn")) { applyTheme(getTheme()); return; }
+    const host = document.querySelector("#tab-settings .actions-row") || document.querySelector(".header-bar .tabs");
+    if (!host) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "themeToggleBtn";
+    btn.className = "act ghost";
+    btn.addEventListener("click", () => {
+      const next = getTheme() === "navy-orange" ? "light" : "navy-orange";
+      applyTheme(next);
+      if (typeof setStatus === "function") {
+        setStatus(next === "light" ? "تم التفعيل: الوضع الفاتح ✓" : "تم التفعيل: كحلي / برتقالي ✓");
+      }
+    });
+    host.appendChild(btn);
+    applyTheme(getTheme());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountBtn);
+  else mountBtn();
+})();
+</script>
+
 </body></html>`;
       await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
       setStatus("تم حفظ Word ✓");
