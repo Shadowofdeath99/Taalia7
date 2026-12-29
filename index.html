@@ -1590,6 +1590,154 @@ function generatePagesForState(st){
   }
 </script>
 <!-- PWA_SW_END -->
+<!-- TAALIA7_SETTINGS_PANEL -->
+<style id="taalia7-settings-style">
+  #taalia7SettingsDrawer {
+    position: fixed; inset-inline-end: 14px; bottom: 14px; z-index: 9999;
+    width: min(390px, calc(100vw - 28px)); max-height: 82vh; overflow: auto;
+    background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+    border-radius: 14px; padding: 14px; box-shadow: 0 14px 36px rgba(0,0,0,.45);
+    font-family: inherit; display: none; direction: rtl;
+  }
+  #taalia7SettingsDrawer.open { display: block; }
+  #taalia7SettingsDrawer h3 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .t7-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .t7-preview { background: #020617; border: 1px dashed #475569; border-radius: 8px; padding: 8px; font-size: 12px; margin: 8px 0; word-break: break-all; }
+  .t7-note { color: #94a3b8; font-size: 11px; margin-top: 6px; line-height: 1.5; }
+  .t7-btn { background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+  .t7-fab { position: fixed; inset-inline-start: 14px; bottom: 14px; z-index: 9998; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 999px; padding: 9px 14px; cursor: pointer; font-size: 12px; }
+  body.t7-high-contrast { filter: contrast(1.18) brightness(0.96); }
+  body.t7-high-contrast #taalia7SettingsDrawer { background: #000; border-color: #fff; }
+</style>
+<button type="button" class="t7-fab" id="taalia7SettingsFab" onclick="taalia7ToggleSettings()">الإعدادات</button>
+<aside id="taalia7SettingsDrawer" aria-label="إعدادات Taalia7">
+  <h3>
+    <span>إعدادات التعلية والتصدير</span>
+    <button type="button" class="t7-btn" onclick="taalia7ToggleSettings(false)">إغلاق</button>
+  </h3>
+  <div class="t7-preview">
+    <div><strong>معاينة الاسم:</strong> <span id="t7LiveName">-</span></div>
+    <div><strong>آخر إرسال:</strong> <span id="t7LastSend">لا يوجد بعد</span></div>
+  </div>
+  <label class="t7-row"><span>وضع التباين العالي / الليلي</span><input type="checkbox" id="t7HighContrast"></label>
+  <label class="t7-row"><span>حفظ تلقائي للمسودات (كل 5 ثوانٍ)</span><input type="checkbox" id="t7AutoSave"></label>
+  <label class="t7-row"><span>إرفاق تذكير (أرفق الملف المحفوظ)</span><input type="checkbox" id="t7WaReminder"></label>
+  <label class="t7-row"><span>حفظ نسخة معاينة محلية قبل الإرسال</span><input type="checkbox" id="t7KeepPreview"></label>
+  <label class="t7-row"><span>قفل التسمية أثناء الجلسة</span><input type="checkbox" id="t7LockNaming"></label>
+  <div class="t7-row">
+    <span>مقاس الصفحة</span>
+    <select id="t7PageSize"><option value="A4" selected>A4</option></select>
+  </div>
+  <div class="t7-row">
+    <span>عدد سطور الصفحة</span>
+    <input type="number" id="t7LinesPerPage" min="10" max="80" style="width:74px;">
+  </div>
+  <div class="t7-row">
+    <span>صيغة إثبات التعلية</span>
+    <select id="t7ProofStyle">
+      <option value="official">رسمي</option>
+      <option value="short">مختصر</option>
+    </select>
+  </div>
+  <div class="t7-note">
+    الحفظ الفعلي لملفات PDF يتم في مجلد <strong>Downloads</strong> الافتراضي للمتصفح، بينما تُحفظ المسودة والإعدادات محليًا في <code>localStorage</code>.
+  </div>
+</aside>
+<script>
+(function() {
+  const KEY = "taalia7_core_settings_v1";
+  const DRAFT_KEY = "taalia7_draft_backup_v1";
+  const LAST_SEND_KEY = "taalia7_last_send_v1";
+  const defaults = {
+    highContrast: true,
+    autoSave: true,
+    waReminder: true,
+    keepPreview: true,
+    lockNaming: false,
+    pageSize: "A4",
+    linesPerPage: 30,
+    proofStyle: "official"
+  };
+  function loadCfg() {
+    try { return Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+    catch (_) { return Object.assign({}, defaults); }
+  }
+  window.taalia7GetCoreSettings = loadCfg;
+  function saveCfg(cfg) {
+    localStorage.setItem(KEY, JSON.stringify(cfg));
+    applyCfg(cfg);
+  }
+  function applyCfg(cfg) {
+    document.body.classList.toggle("t7-high-contrast", !!cfg.highContrast);
+    const elName = document.getElementById("t7LiveName");
+    if (elName) {
+      const st = (typeof state !== "undefined" && state) || {};
+      elName.textContent = (typeof taalia7BuildExportFilename === "function")
+        ? taalia7BuildExportFilename(Object.assign({}, st, { proofStyle: cfg.proofStyle }), "pdf")
+        : "AA-ملف.pdf";
+    }
+    const elLast = document.getElementById("t7LastSend");
+    if (elLast) {
+      try {
+        const last = JSON.parse(localStorage.getItem(LAST_SEND_KEY) || "null");
+        elLast.textContent = last ? `${last.name} — ${last.time}` : "لا يوجد بعد";
+      } catch (_) {}
+    }
+    const lock = !!cfg.lockNaming;
+    ["area", "region", "zone", "fileNo", "filePrefix", "year"].forEach((id) => {
+      const inp = document.getElementById(id);
+      if (inp) inp.disabled = lock;
+    });
+  }
+  window.taalia7RecordLastSend = function(name) {
+    const cfg = loadCfg();
+    const record = { name, time: new Date().toLocaleString("ar-EG") };
+    localStorage.setItem(LAST_SEND_KEY, JSON.stringify(record));
+    if (cfg.keepPreview) localStorage.setItem("taalia7_last_preview_name", name);
+    applyCfg(cfg);
+  };
+  window.taalia7ToggleSettings = function(force) {
+    const drawer = document.getElementById("taalia7SettingsDrawer");
+    if (!drawer) return;
+    const next = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+    drawer.classList.toggle("open", next);
+    applyCfg(loadCfg());
+  };
+  function bindUI() {
+    const cfg = loadCfg();
+    const map = [
+      ["t7HighContrast", "highContrast", "checked"],
+      ["t7AutoSave", "autoSave", "checked"],
+      ["t7WaReminder", "waReminder", "checked"],
+      ["t7KeepPreview", "keepPreview", "checked"],
+      ["t7LockNaming", "lockNaming", "checked"],
+      ["t7PageSize", "pageSize", "value"],
+      ["t7LinesPerPage", "linesPerPage", "value"],
+      ["t7ProofStyle", "proofStyle", "value"]
+    ];
+    map.forEach(([id, key, prop]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el[prop] = cfg[key];
+      el.addEventListener("change", () => {
+        const next = loadCfg();
+        next[key] = prop === "checked" ? el.checked : (key === "linesPerPage" ? Number(el.value || 30) : el.value);
+        saveCfg(next);
+      });
+    });
+    applyCfg(cfg);
+    setInterval(() => {
+      const cur = loadCfg();
+      if (!cur.autoSave) return;
+      const st = (typeof state !== "undefined" && state) ? state : null;
+      if (st) localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), state: st }));
+    }, 5000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindUI);
+  else bindUI();
+})();
+</script>
+
 </body></html>`;
       await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
       setStatus("تم حفظ Word ✓");
