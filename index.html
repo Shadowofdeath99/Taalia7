@@ -1653,48 +1653,6 @@ function generatePagesForState(st){
   }
 <\/script>
 <!-- PWA_SW_END -->
-<!-- TAALIA7_THEME_SWITCHER -->
-<script>
-(function () {
-  const KEY = "taalia7_theme_mode";
-  function getTheme() {
-    try { return localStorage.getItem(KEY) === "light" ? "light" : "navy-orange"; }
-    catch (_) { return "navy-orange"; }
-  }
-  function applyTheme(mode) {
-    const val = mode === "light" ? "light" : "navy-orange";
-    document.documentElement.setAttribute("data-theme", val);
-    try { localStorage.setItem(KEY, val); } catch (_) {}
-    const btn = document.getElementById("themeToggleBtn");
-    if (btn) {
-      btn.textContent = val === "navy-orange" ? "☀️ الوضع الفاتح" : "🌑 كحلي / برتقالي";
-      btn.setAttribute("aria-pressed", String(val === "navy-orange"));
-    }
-  }
-  applyTheme(getTheme());
-  function mountBtn() {
-    if (document.getElementById("themeToggleBtn")) { applyTheme(getTheme()); return; }
-    const host = document.querySelector("#tab-settings .actions-row") || document.querySelector(".header-bar .tabs");
-    if (!host) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "themeToggleBtn";
-    btn.className = "act ghost";
-    btn.addEventListener("click", () => {
-      const next = getTheme() === "navy-orange" ? "light" : "navy-orange";
-      applyTheme(next);
-      if (typeof setStatus === "function") {
-        setStatus(next === "light" ? "تم التفعيل: الوضع الفاتح ✓" : "تم التفعيل: كحلي / برتقالي ✓");
-      }
-    });
-    host.appendChild(btn);
-    applyTheme(getTheme());
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountBtn);
-  else mountBtn();
-})();
-</script>
-
 </body></html>`;
       await saveFile(`${safeBase(st)}.doc`, "application/msword", new TextEncoder().encode("\ufeff" + html));
       setStatus("تم حفظ Word ✓");
@@ -1938,3 +1896,53 @@ async function compileDayPdf(){
 </script>
 </body>
 </html>
+<!-- TAALIA7_THEME_SWITCHER -->
+<script>
+(function () {
+  const KEY = "taalia7_theme_mode";
+  function getTheme() {
+    try { return localStorage.getItem(KEY) === "light" ? "light" : "navy-orange"; }
+    catch (_) { return "navy-orange"; }
+  }
+  function syncBtn(btn, val) {
+    if (!btn) return;
+    btn.textContent = val === "navy-orange" ? "☀️ الفاتح" : "🌑 كحلي/برتقالي";
+    btn.setAttribute("aria-pressed", String(val === "navy-orange"));
+  }
+  function applyTheme(mode) {
+    const val = mode === "light" ? "light" : "navy-orange";
+    document.documentElement.setAttribute("data-theme", val);
+    try { localStorage.setItem(KEY, val); } catch (_) {}
+    syncBtn(document.getElementById("themeToggleBtn"), val);
+  }
+  applyTheme(getTheme());
+
+  function mountBtn() {
+    const host = document.querySelector(".header-bar .tabs") || document.querySelector("#tab-settings .actions-row");
+    if (!host) return false;
+    let btn = document.getElementById("themeToggleBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "themeToggleBtn";
+      btn.className = "tab-btn";
+      btn.addEventListener("click", () => {
+        const next = getTheme() === "navy-orange" ? "light" : "navy-orange";
+        applyTheme(next);
+        if (typeof setStatus === "function") {
+          setStatus(next === "light" ? "تم التفعيل: الوضع الفاتح ✓" : "تم التفعيل: كحلي / برتقالي ✓");
+        }
+      });
+      host.appendChild(btn);
+    }
+    syncBtn(btn, getTheme());
+    return true;
+  }
+
+  if (!mountBtn()) {
+    document.addEventListener("DOMContentLoaded", mountBtn);
+    window.addEventListener("load", mountBtn);
+  }
+})();
+</script>
+
