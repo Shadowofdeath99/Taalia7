@@ -1376,7 +1376,13 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
     ctx.fillStyle = "#111827"; ctx.textAlign = "right";
     if (isLast){
       ctx.font = `bold ${Math.round(headFont * 0.85)}px ${fontFam}`;
-      wrapRtl(ctx, getClosing(st), W - padX, footY + Math.round(lh * 0.75), maxW, Math.round(lh * 0.75));
+      const closingY = wrapRtl(ctx, getClosing(st), W - padX, footY + Math.round(lh * 0.75), maxW, Math.round(lh * 0.75));
+      if (typeof getSignoffProofText === "function"){
+        ctx.font = `bold ${Math.round(headFont * 0.70)}px ${fontFam}`;
+        ctx.fillStyle = "#1f2937";
+        wrapRtl(ctx, getSignoffProofText(st), W - padX, Math.min(closingY + 8, H - Math.round(H * 0.045)), maxW, Math.round(lh * 0.65));
+        ctx.fillStyle = "#111827";
+      }
     }
     ctx.font = `bold ${Math.round(headFont * 0.72)}px ${fontFam}`;
     ctx.fillStyle = "#374151";
@@ -1384,7 +1390,56 @@ button.act:disabled{opacity:.55;cursor:not-allowed}
     return c;
   }
 
-  function generatePagesForState(st){
+  
+/* TAALIA7_SIGNOFF_PROOF_V1 */
+function taalia7ToArDigits(v){
+  return String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+}
+function taalia7Tafqeet(num){
+  num = Math.max(0, Math.floor(Number(num) || 0));
+  if (num === 0) return "صفر";
+  const ones = ["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
+  const tens = ["","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+  const hundreds = ["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة","تسعمائة"];
+  const out = [];
+  const h = Math.floor(num / 100);
+  const rem = num % 100;
+  if (h) out.push(hundreds[h]);
+  if (rem >= 11 && rem <= 19){
+    const teens = {11:"أحد عشر",12:"اثنا عشر",13:"ثلاثة عشر",14:"أربعة عشر",15:"خمسة عشر",16:"ستة عشر",17:"سبعة عشر",18:"ثمانية عشر",19:"تسعة عشر"};
+    out.push(teens[rem]);
+  } else if (rem === 10){
+    out.push("عشرة");
+  } else {
+    const u = rem % 10, t = Math.floor(rem / 10);
+    if (u) out.push(ones[u]);
+    if (t) out.push(tens[t]);
+  }
+  return out.join(" و");
+}
+function taalia7GetLastNum(state){
+  const arr = Array.isArray(state?.items) ? state.items : (Array.isArray(state?.lines) ? state.lines : []);
+  let maxN = 0;
+  for (const it of arr){
+    const s = typeof it === "string" ? it : (it?.text || it?.label || it?.title || "");
+    const m = s.match(/(\d+|[٠-٩]+)/);
+    if (m){
+      const n = parseInt(m[1].replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)), 10);
+      if (n > maxN) maxN = n;
+    }
+  }
+  return maxN || arr.length || 0;
+}
+function getSignoffProofText(state){
+  const manual = (state?.signoffProof || state?.signoffNote || "").trim();
+  if (manual) return manual;
+  const now = new Date();
+  const d = [now.getDate(), now.getMonth()+1, now.getFullYear()].map(n => String(n).padStart(2,"0")).join("/");
+  const n = taalia7GetLastNum(state);
+  return `تم التحرير بتاريخ ${taalia7ToArDigits(d)}، والتعلية شاملة ${taalia7ToArDigits(n)} (${taalia7Tafqeet(n)}) بندًا.`;
+}
+
+function generatePagesForState(st){
     const W = settings.display.pageWidth || 1240;
     const H = Math.round(W * 1.4142);
     const pdfFontSize = settings.fonts.pdfSize || 27;
