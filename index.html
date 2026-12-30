@@ -1523,7 +1523,8 @@ function getSignoffProofText(state){
   if (manual) return manual;
   const now = new Date();
   const d = [now.getDate(), now.getMonth()+1, now.getFullYear()].map(n => String(n).padStart(2,"0")).join("/");
-  const n = taalia7GetLastNum(state);
+  const counted = typeof taalia7CountItems === "function" ? taalia7CountItems(state?.lines) : 0;
+  const n = counted || taalia7GetLastNum(state);
   const words = taalia7Tafqeet(n).replace(/^[\sو]+/, "");
   return `\u200fتم التحرير بتاريخ ${taalia7ToArDigits(d)}، والتعلية شاملة ${taalia7ToArDigits(n)} (${words}) بندًا.`;
 }
