@@ -928,7 +928,7 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
         sessionFinalText = (sessionFinalText ? sessionFinalText + " " : "") + newFinal;
         const combined = (sessionBaseText ? sessionBaseText + " " : "") + sessionFinalText;
         $("lineInput").value = combined.trim();
-        saveState();
+        if (settings.voice.autoSave) saveState();
         scheduleLiveAutoSave();
       }
       if (interim){
@@ -939,7 +939,8 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
       }
     };
     r.onerror = e => {
-      if (e.error === "no-speech" || e.error === "aborted" || e.error === "network") return;
+      if (e.error === "no-speech" || e.error === "aborted") return;
+      if (e.error === "network"){ setStatus("⚠️ تذبذب شبكة في التعرف الصوتي، جاري الاستمرار..."); return; }
       if (e.error === "not-allowed" || e.error === "service-not-allowed"){
         stopLiveMic(true);
         setLiveUi(false, "الميكروفون: مرفوض", true);
@@ -957,7 +958,7 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
         if (manualStop || !listening || state.sealed) return;
         try {
           rec = createLiveRecognizer();
-          rec.start();
+          try { rec.start(); } catch(_){};
         } catch(_){
           stopLiveMic(false);
           setStatus("تعذر استئناف التسجيل المباشر");
