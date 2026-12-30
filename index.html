@@ -382,6 +382,42 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
 }
 </style>
 
+
+<style id="taalia7-ui-scale-style">
+/* TAALIA7_UI_SCALE_AND_PORTRAIT */
+:root {
+  --taalia7-ui-scale: 1;
+}
+html {
+  font-size: calc(16px * var(--taalia7-ui-scale));
+}
+@media (max-width: 900px) {
+  .wrap, .container, main, form, .card, .panel {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .row, .grid, .form-row, .field-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #fileNumber, input[name*="file" i], input[id*="file" i] {
+    max-width: 240px !important;
+    width: 100% !important;
+  }
+  .tabs, .nav, header, .topbar {
+    overflow-x: visible !important;
+    flex-wrap: wrap !important;
+  }
+  .tabs button, .tabs a, .nav button, .nav a {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="watermark-layer" aria-hidden="true">
@@ -2083,5 +2119,57 @@ async function compileDayPdf(){
     window.addEventListener("load", mountBtn);
   }
 })();
+
+// TAALIA7_UI_SCALE_HOOK
+(function(){
+  const KEY = "taalia7_ui_scale_v1";
+  function applyScale(val){
+    const clamped = Math.min(1.45, Math.max(0.9, Number(val) || 1));
+    document.documentElement.style.setProperty("--taalia7-ui-scale", String(clamped));
+    try { localStorage.setItem(KEY, String(clamped)); } catch(_){}
+    const lbl = document.getElementById("taalia7ScaleVal");
+    const rng = document.getElementById("taalia7ScaleRange");
+    if (lbl) lbl.textContent = Math.round(clamped * 100) + "%";
+    if (rng) rng.value = String(clamped);
+  }
+  function mountScaleControl(){
+    if (document.getElementById("taalia7ScaleBox")) return;
+    const settingsHost =
+      document.querySelector("#settings, [data-tab='settings'], .settings-panel, .tab-settings") ||
+      document.body;
+    const box = document.createElement("div");
+    box.id = "taalia7ScaleBox";
+    box.style.cssText = "margin:14px 0;padding:12px 14px;border:1px solid #475569;border-radius:12px;background:#1b212b;color:#efe7d6;";
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <strong>حجم خط الواجهة والنموذج</strong>
+        <span id="taalia7ScaleVal">100%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="taalia7ScaleMinus" class="act ghost">أصغر</button>
+        <input id="taalia7ScaleRange" type="range" min="0.9" max="1.45" step="0.05" value="1" style="flex:1;" />
+        <button type="button" id="taalia7ScalePlus" class="act ghost">أكبر</button>
+      </div>
+    `;
+    settingsHost.prepend(box);
+    const saved = (() => { try { return localStorage.getItem(KEY); } catch(_){ return null; } })();
+    applyScale(saved || 1.15);
+    document.getElementById("taalia7ScaleRange").addEventListener("input", e => applyScale(e.target.value));
+    document.getElementById("taalia7ScaleMinus").addEventListener("click", () => {
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--taalia7-ui-scale")) || 1;
+      applyScale(cur - 0.05);
+    });
+    document.getElementById("taalia7ScalePlus").addEventListener("click", () => {
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--taalia7-ui-scale")) || 1;
+      applyScale(cur + 0.05);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountScaleControl);
+  } else {
+    mountScaleControl();
+  }
+})();
+
 </script>
 
