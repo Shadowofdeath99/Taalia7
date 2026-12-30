@@ -1528,6 +1528,15 @@ function getSignoffProofText(state){
   return `\u200fتم التحرير بتاريخ ${taalia7ToArDigits(d)}، والتعلية شاملة ${taalia7ToArDigits(n)} (${words}) بندًا.`;
 }
 
+/* TAALIA7_SAFE_COUNT_HELPER */
+function taalia7CountItems(lines) {
+  if (!Array.isArray(lines)) return 0;
+  return lines
+    .map(x => String(x ?? "").replace(/\u200f|\u200e/g, "").trim())
+    .filter(x => x && !/^(تم التحرير|ملف رقم|صفحة\s*\d+|لجنة تعلية)/u.test(x))
+    .length;
+}
+
 function generatePagesForState(st){
     const W = settings.display.pageWidth || 1240;
     const H = Math.round(W * 1.4142);
@@ -1670,6 +1679,7 @@ function generatePagesForState(st){
     try {
       const st = collectState();
       const lines = st.lines.length ? st.lines.map((l, i) => `${toAr(i + 1)}. ${l}`).join("\n") : "لا توجد بنود";
+      const __cleanLines = (Array.isArray(lines) ? lines : []).filter(l => !/^\s*[٠-٩0-9]{1,2}[/-][٠-٩0-9]{1,2}[/-][٠-٩0-9]{2,4}\s*$/.test(String(l || '').trim()));
       const txt = [
         `${settings.identity.header || "لجنة"} ${st.committee}`,
         `التاريخ: ${st.date}`,
