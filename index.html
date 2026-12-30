@@ -646,7 +646,7 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
   // Live Speech State
   let rec = null, listening = false, manualStop = false;
   let restartTimer = null, autoSaveTimer = null;
-  let sessionBaseText = "", sessionFinalText = "", lastProcessedResultIndex = -1;
+  let sessionBaseText = "", sessionFinalText = "", lastProcessedResultIndex = -1, restartAttempts = 0;
 
   function updateYearFromDate(){
     const m = toEn(state.date).match(/(\d{4})/);
@@ -903,11 +903,14 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
     r.continuous = settings.voice.continuous !== false;
     r.interimResults = true;
     r.maxAlternatives = 1;
+
     r.onstart = () => {
       lastProcessedResultIndex = -1;
+      restartAttempts = 0; // صفّر العداد عند نجاح التشغيل
       setLiveUi(true, "الميكروفون: مباشر", false);
       setStatus("🎙️ استماع مباشر نشط");
     };
+
     r.onresult = ev => {
       let interim = "";
       let newFinal = "";
@@ -924,47 +927,69 @@ html[data-theme="navy-orange"] .act:not(.ghost) {
           interim += (interim ? " " : "") + toAr(t);
         }
       }
+
       if (newFinal){
         sessionFinalText = (sessionFinalText ? sessionFinalText + " " : "") + newFinal;
-        const combined = (sessionBaseText ? sessionBaseText + " " : "") + sessionFinalText;
-        $("lineInput").value = combined.trim();
-        if (settings.voice.autoSave) saveState();
+        const combined = [sessionBaseText, sessionFinalText].filter(Boolean).join(" ").trim();
+        $("lineInput").value = combined;
         scheduleLiveAutoSave();
       }
+
       if (interim){
         $("liveInterim").textContent = interim;
-        if (autoSaveTimer){ clearTimeout(autoSaveTimer); autoSaveTimer = null; $("autoSaveCountdown").textContent = ""; }
       } else if (sessionFinalText){
         $("liveInterim").textContent = "معتمد لحظياً: " + sessionFinalText;
       }
     };
+
     r.onerror = e => {
       if (e.error === "no-speech" || e.error === "aborted") return;
-      if (e.error === "network"){ setStatus("⚠️ تذبذب شبكة في التعرف الصوتي، جاري الاستمرار..."); return; }
+      if (e.error === "network"){
+        setStatus("⚠️ تذبذب شبكة في التعرف الصوتي، جاري الاستمرار...");
+        return;
+      }
+      if (e.error === "audio-capture"){
+        stopLiveMic(true);
+        setLiveUi(false, "الميكروفون: غير متاح", true);
+        setStatus("❌ تعذر الوصول للميكروفون أو أنه مستخدم بتطبيق آخر");
+        return;
+      }
       if (e.error === "not-allowed" || e.error === "service-not-allowed"){
         stopLiveMic(true);
         setLiveUi(false, "الميكروفون: مرفوض", true);
         setStatus("❌ اسمح للميكروفون من إعدادات المتصفح");
+        return;
       }
+      setStatus(`⚠️ خطأ صوتي: ${e.error}`);
     };
+
     r.onend = () => {
       if (manualStop || !listening || state.sealed){
         setLiveUi(false, "الميكروفون: متوقف", false);
         return;
       }
+      if (restartAttempts >= 5){
+        stopLiveMic(false);
+        setLiveUi(false, "الميكروفون: متوقف", true);
+        setStatus("⚠️ توقف الاستماع بعد عدة محاولات إعادة تشغيل");
+        return;
+      }
+      restartAttempts += 1;
       sessionBaseText = $("lineInput").value.trim();
       sessionFinalText = "";
+      clearTimeout(restartTimer);
       restartTimer = setTimeout(() => {
         if (manualStop || !listening || state.sealed) return;
         try {
           rec = createLiveRecognizer();
-          try { rec.start(); } catch(_){};
+          rec.start();
         } catch(_){
           stopLiveMic(false);
           setStatus("تعذر استئناف التسجيل المباشر");
         }
-      }, 220);
+      }, 350);
     };
+
     return r;
   }
 
